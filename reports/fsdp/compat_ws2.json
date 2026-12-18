@@ -1,0 +1,43 @@
+{
+  "mode": "compat",
+  "world_size": 2,
+  "support": {
+    "torch": "2.15.0+cpu",
+    "gloo": true,
+    "fsdp2_fully_shard": true,
+    "fsdp1_class": true,
+    "distributed_checkpoint": true,
+    "supported": true
+  },
+  "status": "completed",
+  "error": null,
+  "seconds": 8.95,
+  "resources": {
+    "samples": 8,
+    "peak_rss_gb": 0.578,
+    "peak_worker_rss_gb": 0.289,
+    "avg_rss_gb": 0.422,
+    "avg_cpu_percent_of_machine": 23.7,
+    "peak_cpu_percent_of_machine": 25.0,
+    "min_system_available_gb": 1.54,
+    "memory_limit_exceeded": false
+  },
+  "ranks": [
+    {
+      "sharded_param_type": "DTensor",
+      "local_param_bytes": 51728,
+      "full_param_bytes": 103456,
+      "max_abs_diff_vs_single_process": 7.450580596923828e-09,
+      "matches_reference": true,
+      "dcp_checkpoint": "ok"
+    },
+    {
+      "sharded_param_type": "DTensor",
+      "local_param_bytes": 51728,
+      "full_param_bytes": 103456,
+      "max_abs_diff_vs_single_process": 7.450580596923828e-09,
+      "matches_reference": true,
+      "dcp_checkpoint": "ok"
+    }
+  ]
+}

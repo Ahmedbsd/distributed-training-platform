@@ -1,0 +1,72 @@
+project:
+  name: distributed-training-platform
+  seed: 42
+
+paths:
+  data: data
+  checkpoints: checkpoints
+  reports: reports
+  mlruns: mlruns
+
+data:
+  dataset: food101
+  shards: data/shards/food101
+
+model:
+  name: resnet50
+  num_classes: auto          # auto = classes in the shards metadata; 101 for full Food-101
+  pretrained: true           # ImageNet weights (torchvision IMAGENET1K_V2)
+  freeze_backbone: false     # true = train only the classifier (about 3x faster on CPU)
+
+training:
+  device: cpu
+  epochs: 3
+  batch_size: 16             # per worker
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  optimizer: sgd             # sgd | adamw
+  input_size: 224            # shards are 224px; smaller values resize on the fly
+  max_steps_per_epoch: null  # cap for quick experiments
+  log_every_steps: 10
+  seed: 42
+  num_workers: 0             # DataLoader workers per rank (0 is best on Windows)
+
+checkpoint:
+  dir: checkpoints
+  every_steps: 50
+  keep_last: 3
+  resume: true               # continue from the latest valid checkpoint of the run
+
+distributed:
+  backend: gloo
+  world_size: 1              # 1, 2 or 4 processes
+  master_addr: 127.0.0.1
+  master_port: 0             # 0 = pick a free port for every launch
+  threads_per_worker: auto   # auto = physical cores / world_size
+  timeout_seconds: 120
+  max_restarts: 0            # relaunch from the last checkpoint after a worker failure
+  memory_limit_gb: null      # stop the run if all workers together exceed this
+
+fault_injection:
+  enabled: false
+  rank: 1
+  step: 10                   # global step at which the rank crashes (first attempt only)
+
+optimization:
+  n_trials: 10
+  direction: maximize
+  metric: val_accuracy
+  sampler: tpe
+  pruner: median
+
+tracking:
+  enabled: true
+  tracking_uri: sqlite:///mlruns/mlflow.db       # local database; or http://127.0.0.1:5000 for a server
+  experiment_name: distributed-training-platform
+  artifact_store: local                          # local | minio
+  local_artifact_dir: mlruns/artifacts
+  minio_bucket: mlflow                           # used when artifact_store is minio
+  registered_model_name: food101-resnet50        # null disables model registration
+  log_model: true                                # log the best model as an MLflow PyTorch model
+  log_checkpoint: true                           # attach the latest training checkpoint to the run

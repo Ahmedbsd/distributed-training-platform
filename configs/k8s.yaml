@@ -1,0 +1,62 @@
+# Training config used inside Kubernetes TrainJob pods (see kubernetes/ and scripts/k8s_submit.py).
+# Each pod runs one rank under torchrun; Kubeflow Trainer sets the rendezvous environment.
+
+project:
+  name: distributed-training-platform
+  seed: 42
+
+data:
+  dataset: food101
+  shards: data/shards/food101    # filled from MinIO (bucket shards, prefix food101/shards) at pod start
+
+model:
+  name: resnet50
+  num_classes: auto
+  pretrained: true               # weights are baked into the image
+  freeze_backbone: false
+
+training:
+  device: cpu
+  epochs: 2
+  batch_size: 8                  # per rank
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  optimizer: sgd
+  input_size: 128                # keeps a rank under ~1.3 GB RSS
+  max_steps_per_epoch: 25
+  log_every_steps: 5
+  seed: 42
+  num_workers: 0
+
+checkpoint:
+  dir: checkpoints
+  every_steps: 25
+  keep_last: 2
+  resume: true
+
+distributed:
+  backend: gloo
+  world_size: 1                  # ignored in pods: torchrun provides WORLD_SIZE
+  master_addr: 127.0.0.1         # ignored in pods: torchrun provides MASTER_ADDR
+  master_port: 0
+  threads_per_worker: 2          # match the pod CPU limit, not the node's core count
+  timeout_seconds: 300
+  max_restarts: 0
+  memory_limit_gb: null
+
+fault_injection:
+  enabled: false
+  rank: 1
+  step: 10
+
+tracking:
+  enabled: true
+  tracking_uri: http://host.minikube.internal:5000   # MLflow server on the Windows host
+  experiment_name: distributed-training-platform-k8s
+  artifact_store: minio                              # pods upload artifacts straight to MinIO
+  local_artifact_dir: mlruns/artifacts
+  minio_bucket: mlflow
+  registered_model_name: food101-resnet50-k8s
+  log_model: true
+  log_checkpoint: false                              # keeps each run's upload small

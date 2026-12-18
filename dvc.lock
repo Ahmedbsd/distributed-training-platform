@@ -1,0 +1,98 @@
+schema: '2.0'
+stages:
+  index:
+    cmd: python -m src.pipelines.data_pipeline index
+    deps:
+    - path: src/data/food101.py
+      hash: md5
+      md5: 4417b8f3c8012b76511cf66b58032057
+      size: 6313
+    params:
+      params.yaml:
+        dataset.hf_repo: ethz/food101
+        dataset.hf_revision: 83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9
+        dataset.hf_split: train
+    outs:
+    - path: data/index/food101.json
+      hash: md5
+      md5: b6d421c867365e76bc62f500408f554b
+      size: 39791
+  download:
+    cmd: python -m src.pipelines.data_pipeline download
+    deps:
+    - path: data/index/food101.json
+      hash: md5
+      md5: b6d421c867365e76bc62f500408f554b
+      size: 39791
+    - path: src/data/food101.py
+      hash: md5
+      md5: 4417b8f3c8012b76511cf66b58032057
+      size: 6313
+    params:
+      params.yaml:
+        dataset.classes: []
+        dataset.images_per_class: 200
+        dataset.num_classes: 10
+        seed: 42
+    outs:
+    - path: data/raw/food101
+      hash: md5
+      md5: 277e1f100e33bf5846767b6f72f93ffe.dir
+      size: 102074316
+      nfiles: 2001
+  preprocess:
+    cmd: python -m src.pipelines.data_pipeline preprocess
+    deps:
+    - path: data/raw/food101
+      hash: md5
+      md5: 277e1f100e33bf5846767b6f72f93ffe.dir
+      size: 102074316
+      nfiles: 2001
+    - path: src/data/preprocess.py
+      hash: md5
+      md5: d7af69c498c7248532da3ffeda561852
+      size: 4068
+    params:
+      params.yaml:
+        preprocess.image_size: 224
+        preprocess.jpeg_quality: 95
+        preprocess.val_split: 0.2
+        seed: 42
+    outs:
+    - path: data/processed/food101
+      hash: md5
+      md5: 3781b02930dba1cd7d58f034b718b53a.dir
+      size: 47502164
+      nfiles: 2002
+  shard:
+    cmd: python -m src.pipelines.data_pipeline shard
+    deps:
+    - path: data/index/food101.json
+      hash: md5
+      md5: b6d421c867365e76bc62f500408f554b
+      size: 39791
+    - path: data/processed/food101
+      hash: md5
+      md5: 3781b02930dba1cd7d58f034b718b53a.dir
+      size: 47502164
+      nfiles: 2002
+    - path: src/data/shard.py
+      hash: md5
+      md5: 6c12c85f92a181b1a4965d0da4531f46
+      size: 3998
+    params:
+      params.yaml:
+        dataset.name: food101
+        preprocess.normalization: dataset
+        seed: 42
+        shard.shard_size: 200
+    outs:
+    - path: data/shards/food101
+      hash: md5
+      md5: dca6f832db5c96160ae3df4a862281a9.dir
+      size: 51040375
+      nfiles: 11
+    - path: reports/dataset_stats.json
+      hash: md5
+      md5: 863ec4b03025d158331cac08cb23834b
+      size: 212

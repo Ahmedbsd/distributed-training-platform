@@ -1,0 +1,154 @@
+﻿=== sgd-lr0.01 (1/1): --run-name sgd-lr0.01 --fresh --world-size 1 --batch-size 16 --epochs 2 --set training.input_size=128 training.max_steps_per_epoch=25 training.log_every_steps=25 checkpoint.every_steps=10
+10:31:08 [launcher] Attempt 0: starting 1 worker(s) on 127.0.0.1:53180
+2026/12/16 10:31:27 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/16 10:31:27 INFO mlflow.store.db.utils: Updating database tables
+10:31:32 [rank 0] MLflow run sgd-lr0.01 (7f8896102c334544ab17c5d06dae2a14) in experiment 'distributed-training-platform'
+10:31:33 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 1, 4 threads/worker, 25 steps/epoch x 16 per worker
+10:31:36 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+10:32:04 [rank 0] Saved checkpoint step_00000010.pt
+10:32:32 [rank 0] Saved checkpoint step_00000020.pt
+10:32:47 [rank 0] epoch 1 step 25/25 loss 1.8440 lr 0.00500 5.4 img/s per worker
+10:33:08 [rank 0] epoch 1 done: train loss 2.1004 acc 0.247 | val loss 1.6822 acc 0.490 | 74.6s, 5.4 img/s
+10:33:09 [rank 0] Saved checkpoint step_00000025.pt
+10:33:24 [rank 0] Saved checkpoint step_00000030.pt
+10:33:54 [rank 0] Saved checkpoint step_00000040.pt
+10:34:24 [rank 0] epoch 2 step 25/25 loss 1.2576 lr 0.00000 5.3 img/s per worker
+10:34:25 [rank 0] Saved checkpoint step_00000050.pt
+10:34:46 [rank 0] epoch 2 done: train loss 1.4331 acc 0.605 | val loss 1.3620 acc 0.680 | 75.9s, 5.3 img/s
+10:34:47 [rank 0] Saved checkpoint step_00000050.pt
+10:34:47 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+System.Management.Automation.RemoteException
+Successfully registered model 'food101-resnet50'.
+Created version '1' of model 'food101-resnet50'.
+10:35:03 [rank 0] Registered food101-resnet50 version 1
+10:35:08 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\sgd-lr0.01.json
+=== sgd-lr0.01 exit 0 in 259s
+=== sgd-lr0.003 (1/1): --run-name sgd-lr0.003 --fresh --world-size 1 --batch-size 16 --epochs 2 --lr 0.003 --set training.input_size=128 training.max_steps_per_epoch=25 training.log_every_steps=25 checkpoint.every_steps=10
+10:35:26 [launcher] Attempt 0: starting 1 worker(s) on 127.0.0.1:51173
+10:35:42 [rank 0] MLflow run sgd-lr0.003 (bd1b8a43243c4f81ba83e5f3b174d96d) in experiment 'distributed-training-platform'
+10:35:42 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 1, 4 threads/worker, 25 steps/epoch x 16 per worker
+10:35:46 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+10:36:12 [rank 0] Saved checkpoint step_00000010.pt
+10:36:45 [rank 0] Saved checkpoint step_00000020.pt
+10:37:00 [rank 0] epoch 1 step 25/25 loss 2.1932 lr 0.00150 5.2 img/s per worker
+10:37:19 [rank 0] epoch 1 done: train loss 2.2508 acc 0.172 | val loss 2.1436 acc 0.318 | 77.5s, 5.2 img/s
+10:37:20 [rank 0] Saved checkpoint step_00000025.pt
+10:37:34 [rank 0] Saved checkpoint step_00000030.pt
+10:38:03 [rank 0] Saved checkpoint step_00000040.pt
+10:38:40 [rank 0] epoch 2 step 25/25 loss 2.0458 lr 0.00000 5.0 img/s per worker
+10:38:41 [rank 0] Saved checkpoint step_00000050.pt
+10:39:46 [rank 0] epoch 2 done: train loss 2.0918 acc 0.405 | val loss 2.0745 acc 0.372 | 81.2s, 4.9 img/s
+10:39:47 [rank 0] Saved checkpoint step_00000050.pt
+10:39:47 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+System.Management.Automation.RemoteException
+Registered model 'food101-resnet50' already exists. Creating a new version of this model...
+Created version '2' of model 'food101-resnet50'.
+10:40:09 [rank 0] Registered food101-resnet50 version 2
+10:40:16 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\sgd-lr0.003.json
+=== sgd-lr0.003 exit 0 in 308s
+=== adamw-lr0.0005 (1/1): --run-name adamw-lr0.0005 --fresh --world-size 1 --batch-size 16 --epochs 2 --lr 0.0005 --set training.input_size=128 training.max_steps_per_epoch=25 training.log_every_steps=25 checkpoint.every_steps=10 training.optimizer=adamw
+10:40:35 [launcher] Attempt 0: starting 1 worker(s) on 127.0.0.1:62566
+10:40:54 [rank 0] MLflow run adamw-lr0.0005 (8407e0f01d564f5a9b739aeed2c0994d) in experiment 'distributed-training-platform'
+10:40:54 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 1, 4 threads/worker, 25 steps/epoch x 16 per worker
+10:40:58 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+10:41:30 [rank 0] Saved checkpoint step_00000010.pt
+10:42:07 [rank 0] Saved checkpoint step_00000020.pt
+10:42:29 [rank 0] epoch 1 step 25/25 loss 1.5812 lr 0.00025 4.2 img/s per worker
+10:42:50 [rank 0] epoch 1 done: train loss 2.0034 acc 0.343 | val loss 1.4671 acc 0.583 | 94.5s, 4.2 img/s
+10:42:51 [rank 0] Saved checkpoint step_00000025.pt
+10:43:10 [rank 0] Saved checkpoint step_00000030.pt
+10:43:42 [rank 0] Saved checkpoint step_00000040.pt
+10:44:15 [rank 0] epoch 2 step 25/25 loss 1.1316 lr 0.00000 4.8 img/s per worker
+10:44:15 [rank 0] Saved checkpoint step_00000050.pt
+10:44:38 [rank 0] epoch 2 done: train loss 1.3038 acc 0.630 | val loss 1.2099 acc 0.675 | 84.7s, 4.7 img/s
+10:44:39 [rank 0] Saved checkpoint step_00000050.pt
+10:44:39 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+System.Management.Automation.RemoteException
+Registered model 'food101-resnet50' already exists. Creating a new version of this model...
+Created version '3' of model 'food101-resnet50'.
+10:44:58 [rank 0] Registered food101-resnet50 version 3
+10:45:04 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\adamw-lr0.0005.json
+=== adamw-lr0.0005 exit 0 in 288s
+=== ddp2-sgd-lr0.01 (1/1): --run-name ddp2-sgd-lr0.01 --fresh --world-size 2 --batch-size 8 --epochs 2 --set training.input_size=128 training.max_steps_per_epoch=25 training.log_every_steps=25 checkpoint.every_steps=10
+10:45:24 [launcher] Attempt 0: starting 2 worker(s) on 127.0.0.1:61233
+10:45:47 [rank 0] MLflow run ddp2-sgd-lr0.01 (b9fbbea0c3e7459e8e868b3f75bf2f4c) in experiment 'distributed-training-platform'
+10:45:47 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 25 steps/epoch x 8 per worker
+10:45:52 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+10:46:18 [rank 0] Saved checkpoint step_00000010.pt
+10:46:47 [rank 0] Saved checkpoint step_00000020.pt
+10:47:10 [rank 0] epoch 1 step 25/25 loss 1.8005 lr 0.00500 2.4 img/s per worker
+10:47:27 [rank 0] epoch 1 done: train loss 2.1667 acc 0.235 | val loss 1.8991 acc 0.460 | 84.7s, 4.7 img/s
+10:47:28 [rank 0] Saved checkpoint step_00000025.pt
+10:47:40 [rank 0] Saved checkpoint step_00000030.pt
+10:48:00 [rank 0] Saved checkpoint step_00000040.pt
+10:48:23 [rank 0] epoch 2 step 25/25 loss 1.5175 lr 0.00000 3.6 img/s per worker
+10:48:24 [rank 0] Saved checkpoint step_00000050.pt
+10:48:35 [rank 0] epoch 2 done: train loss 1.6681 acc 0.560 | val loss 1.5538 acc 0.635 | 55.4s, 7.2 img/s
+10:48:36 [rank 0] Saved checkpoint step_00000050.pt
+10:48:36 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+System.Management.Automation.RemoteException
+Registered model 'food101-resnet50' already exists. Creating a new version of this model...
+Created version '4' of model 'food101-resnet50'.
+10:48:48 [rank 0] Registered food101-resnet50 version 4
+10:48:52 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\ddp2-sgd-lr0.01.json
+=== ddp2-sgd-lr0.01 exit 0 in 227s
+=== ddp2-crash-recovery (1/1): --run-name ddp2-crash-recovery --fresh --world-size 2 --batch-size 8 --epochs 2 --max-restarts 1 --set training.input_size=128 training.max_steps_per_epoch=25 training.log_every_steps=25 checkpoint.every_steps=10 fault_injection.enabled=true fault_injection.rank=1 fault_injection.step=35
+10:49:04 [launcher] Attempt 0: starting 2 worker(s) on 127.0.0.1:57959
+10:49:22 [rank 0] MLflow run ddp2-crash-recovery (5242afaa5d93447198f7857aa7e1af44) in experiment 'distributed-training-platform'
+10:49:22 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 25 steps/epoch x 8 per worker
+10:49:25 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+10:49:46 [rank 0] Saved checkpoint step_00000010.pt
+10:50:05 [rank 0] Saved checkpoint step_00000020.pt
+10:50:14 [rank 0] epoch 1 step 25/25 loss 1.8005 lr 0.00500 3.8 img/s per worker
+10:50:25 [rank 0] epoch 1 done: train loss 2.1667 acc 0.235 | val loss 1.8991 acc 0.460 | 53.7s, 7.5 img/s
+10:50:26 [rank 0] Saved checkpoint step_00000025.pt
+10:50:36 [rank 0] Saved checkpoint step_00000030.pt
+10:50:45 [rank 1] Simulated failure: rank 1 crashing at global step 35
+W1216 10:50:45.673000 32412 .venv\Lib\site-packages\torch\multiprocessing\spawn.py:174] Terminating process 1820 via signal SIGTERM
+10:50:45 [launcher] Attempt 0 failed: process 1 terminated with exit code 17
+10:50:45 [launcher] Restarting from the last valid checkpoint (1 restart(s) left)
+10:50:45 [launcher] Attempt 1: starting 2 worker(s) on 127.0.0.1:59913
+10:50:58 [rank 0] Resumed from step_00000030.pt (epoch 1, step 5/25, global step 30)
+10:51:00 [rank 0] MLflow run ddp2-crash-recovery (5242afaa5d93447198f7857aa7e1af44) in experiment 'distributed-training-platform'
+10:51:00 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 25 steps/epoch x 8 per worker
+10:51:03 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+10:51:20 [rank 0] Saved checkpoint step_00000040.pt
+10:51:38 [rank 0] epoch 2 step 25/25 loss 1.5175 lr 0.00000 4.2 img/s per worker
+10:51:39 [rank 0] Saved checkpoint step_00000050.pt
+10:51:49 [rank 0] epoch 2 done: train loss 1.6444 acc 0.553 | val loss 1.5538 acc 0.635 | 39.6s, 8.1 img/s
+10:51:50 [rank 0] Saved checkpoint step_00000050.pt
+10:51:50 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+System.Management.Automation.RemoteException
+Registered model 'food101-resnet50' already exists. Creating a new version of this model...
+Created version '5' of model 'food101-resnet50'.
+10:52:01 [rank 0] Registered food101-resnet50 version 5
+10:52:05 [train] Succeeded after 2 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\ddp2-crash-recovery.json
+=== ddp2-crash-recovery exit 0 in 193s
+=== minio-artifacts (1/1): --run-name minio-artifacts --fresh --world-size 1 --batch-size 16 --epochs 1 --set training.input_size=128 training.max_steps_per_epoch=25 training.log_every_steps=25 checkpoint.every_steps=10 training.max_steps_per_epoch=10 tracking.artifact_store=minio tracking.experiment_name=distributed-training-platform-minio tracking.registered_model_name=food101-resnet50-minio
+10:52:17 [launcher] Attempt 0: starting 1 worker(s) on 127.0.0.1:50161
+10:52:28 [rank 0] MLflow run minio-artifacts (9fb1ccaf04f140029b3e637e86c3bdbb) in experiment 'distributed-training-platform-minio'
+10:52:28 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 1, 4 threads/worker, 10 steps/epoch x 16 per worker
+10:52:31 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+10:52:48 [rank 0] epoch 1 step 10/10 loss 2.2858 lr 0.00000 8.0 img/s per worker
+10:52:49 [rank 0] Saved checkpoint step_00000010.pt
+10:53:07 [rank 0] epoch 1 done: train loss 2.2763 acc 0.138 | val loss 2.2321 acc 0.207 | 20.5s, 7.8 img/s
+10:53:07 [rank 0] Saved checkpoint step_00000010.pt
+10:53:07 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+10:53:07 [rank 0] Found credentials in environment variables.
+System.Management.Automation.RemoteException
+Successfully registered model 'food101-resnet50-minio'.
+Created version '1' of model 'food101-resnet50-minio'.
+10:53:20 [rank 0] Registered food101-resnet50-minio version 1
+10:53:23 [botocore.credentials] Found credentials in environment variables.
+10:53:24 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\minio-artifacts.json
+=== minio-artifacts exit 0 in 79s
+Experiment 'distributed-training-platform' - 5 run(s), sorted by best_val_accuracy
+| run                 |   workers |   batch/w |     lr |   epochs | optim   |   px |   val_acc |   val_loss |   train_loss |   train_acc |   img/s |   train_s |   restarts |   model v | run id   |
+|---------------------|-----------|-----------|--------|----------|---------|------|-----------|------------|--------------|-------------|---------|-----------|------------|-----------|----------|
+| sgd-lr0.01          |         1 |        16 | 0.01   |        2 | sgd     |  128 |     0.68  |      1.362 |        1.433 |       0.605 |     5.3 |       151 |          0 |         1 | 7f889610 |
+| adamw-lr0.0005      |         1 |        16 | 0.0005 |        2 | adamw   |  128 |     0.675 |      1.21  |        1.304 |       0.63  |     4.5 |       179 |          0 |         3 | 8407e0f0 |
+| ddp2-crash-recovery |         2 |         8 | 0.01   |        2 | sgd     |  128 |     0.635 |      1.554 |        1.644 |       0.553 |     7.8 |        93 |          1 |         5 | 5242afaa |
+| ddp2-sgd-lr0.01     |         2 |         8 | 0.01   |        2 | sgd     |  128 |     0.635 |      1.554 |        1.668 |       0.56  |     6   |       140 |          0 |         4 | b9fbbea0 |
+| sgd-lr0.003         |         1 |        16 | 0.003  |        2 | sgd     |  128 |     0.372 |      2.074 |        2.092 |       0.405 |     5   |       159 |          0 |         2 | bd1b8a43 |
+'champion' -> food101-resnet50 version 1 (run sgd-lr0.01, best_val_accuracy=0.6800)
+Model URI: models:/food101-resnet50@champion

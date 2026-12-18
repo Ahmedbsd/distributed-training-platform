@@ -1,0 +1,83 @@
+﻿Submitted TrainJob food101-sdk-ddp2 to LocalQueue training-queue
+11:51:07 food101-sdk-ddp2: Created (no pods yet)
+11:51:12 food101-sdk-ddp2: Created (node-0:Running, node-1:Running)
+11:54:09 food101-sdk-ddp2: Complete (node-0:Succeeded, node-1:Succeeded)
+Downloaded from shards/food101/shards: 11 files (48.7 MB) in 9.3s
+2026/12/16 11:51:31 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+2026/12/16 11:51:31 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git branch is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+2026/12/16 11:51:31 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git repository URL is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+11:51:31 [rank 0] MLflow run food101-sdk-ddp2 (07ee9a0a14ac444f97041bb6b077ded1) in experiment 'distributed-training-platform-k8s'
+11:51:31 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 1 threads/worker, 25 steps/epoch x 8 per worker
+11:51:36 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+11:51:45 [rank 0] epoch 1 step 5/25 loss 2.2237 lr 0.00976 2.8 img/s per worker
+11:51:56 [rank 0] epoch 1 step 10/25 loss 2.2014 lr 0.00905 3.2 img/s per worker
+11:52:06 [rank 0] epoch 1 step 15/25 loss 2.2280 lr 0.00794 3.4 img/s per worker
+11:52:16 [rank 0] epoch 1 step 20/25 loss 2.0220 lr 0.00655 3.5 img/s per worker
+11:52:26 [rank 0] epoch 1 step 25/25 loss 1.8415 lr 0.00500 3.6 img/s per worker
+11:52:28 [rank 0] Saved checkpoint step_00000025.pt
+11:52:41 [rank 0] epoch 1 done: train loss 2.1609 acc 0.212 | val loss 1.8499 acc 0.507 | 57.0s, 7.0 img/s
+11:52:43 [rank 0] Saved checkpoint step_00000025.pt
+11:52:53 [rank 0] epoch 2 step 5/25 loss 1.6978 lr 0.00345 4.2 img/s per worker
+11:53:03 [rank 0] epoch 2 step 10/25 loss 1.7430 lr 0.00206 4.1 img/s per worker
+11:53:13 [rank 0] epoch 2 step 15/25 loss 1.8630 lr 0.00095 4.1 img/s per worker
+11:53:23 [rank 0] epoch 2 step 20/25 loss 1.6172 lr 0.00024 4.0 img/s per worker
+11:53:33 [rank 0] epoch 2 step 25/25 loss 1.6318 lr 0.00000 4.0 img/s per worker
+11:53:34 [rank 0] Saved checkpoint step_00000050.pt
+11:53:47 [rank 0] epoch 2 done: train loss 1.6852 acc 0.510 | val loss 1.5830 acc 0.583 | 50.7s, 7.9 img/s
+11:53:48 [rank 0] Saved checkpoint step_00000050.pt
+11:53:48 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+11:53:49 [rank 0] Found credentials in environment variables.
+Successfully registered model 'food101-resnet50-k8s'.
+2026/12/16 11:54:00 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: food101-resnet50-k8s, version 1
+Created version '1' of model 'food101-resnet50-k8s'.
+11:54:00 [rank 0] Registered food101-resnet50-k8s version 1
+🏃 View run food101-sdk-ddp2 at: http://host.minikube.internal:5000/#/experiments/3/runs/07ee9a0a14ac444f97041bb6b077ded1
+🧪 View experiment at: http://host.minikube.internal:5000/#/experiments/3

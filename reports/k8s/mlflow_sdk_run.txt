@@ -1,0 +1,11 @@
+﻿.\.venv\Scripts\python.exe :   File "<string>", line 4
+Au caractère Ligne:3 : 1
++ .\.venv\Scripts\python.exe -c "
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 4:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    r = c.search_runs([c.get_experiment_by_name('distributed-training-platform-k8s').experiment_id], 
+'attributes.run_name = " food101-sdk-ddp2\')[0]
+                                                                                                     ^
+SyntaxError: unterminated string literal (detected at line 4)

@@ -1,0 +1,54 @@
+stages:
+  index:
+    cmd: python -m src.pipelines.data_pipeline index
+    deps:
+      - src/data/food101.py
+    params:
+      - dataset.hf_repo
+      - dataset.hf_revision
+      - dataset.hf_split
+    outs:
+      - data/index/food101.json
+
+  download:
+    cmd: python -m src.pipelines.data_pipeline download
+    deps:
+      - src/data/food101.py
+      - data/index/food101.json
+    params:
+      - seed
+      - dataset.num_classes
+      - dataset.classes
+      - dataset.images_per_class
+    outs:
+      - data/raw/food101
+
+  preprocess:
+    cmd: python -m src.pipelines.data_pipeline preprocess
+    deps:
+      - src/data/preprocess.py
+      - data/raw/food101
+    params:
+      - seed
+      - preprocess.image_size
+      - preprocess.val_split
+      - preprocess.jpeg_quality
+    outs:
+      - data/processed/food101
+
+  shard:
+    cmd: python -m src.pipelines.data_pipeline shard
+    deps:
+      - src/data/shard.py
+      - data/processed/food101
+      - data/index/food101.json
+    params:
+      - seed
+      - dataset.name
+      - preprocess.normalization
+      - shard.shard_size
+    outs:
+      - data/shards/food101
+    metrics:
+      - reports/dataset_stats.json:
+          cache: false

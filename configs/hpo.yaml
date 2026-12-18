@@ -1,0 +1,76 @@
+# Training config for Katib HPO trials (kubernetes/hpo/). Each trial is a one-pod TrainJob;
+# Katib overrides learning rate, batch size, weight decay and optimizer with --set.
+# Every trial sees the same number of images per epoch, whatever its batch size.
+
+project:
+  name: distributed-training-platform
+  seed: 42
+
+data:
+  dataset: food101
+  shards: data/shards/food101
+
+model:
+  name: resnet50
+  num_classes: auto
+  pretrained: true
+  freeze_backbone: false
+
+training:
+  device: cpu
+  epochs: 3
+  batch_size: 16
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  optimizer: sgd
+  input_size: 112
+  max_steps_per_epoch: null
+  max_samples_per_epoch: 192     # image budget per epoch: 24 steps at batch 8, 6 at batch 32
+  log_every_steps: 6
+  seed: 42
+  num_workers: 0
+
+checkpoint:
+  dir: checkpoints
+  every_steps: 0                 # only end-of-epoch checkpoints
+  keep_last: 1
+  resume: false
+
+distributed:
+  backend: gloo
+  world_size: 1
+  master_addr: 127.0.0.1
+  master_port: 0
+  threads_per_worker: 2          # matches the trial pod's CPU limit
+  timeout_seconds: 300
+  max_restarts: 0
+  memory_limit_gb: null
+
+fault_injection:
+  enabled: false
+  rank: 0
+  step: 10
+
+tracking:
+  enabled: true
+  tracking_uri: http://host.minikube.internal:5000
+  experiment_name: food101-hpo
+  artifact_store: minio
+  local_artifact_dir: mlruns/artifacts
+  minio_bucket: mlflow
+  registered_model_name: null    # trials only log their model; the best one is registered afterwards
+  log_model: true
+  log_checkpoint: false
+
+hpo:
+  namespace: training
+  experiments:                   # run one after another, so every strategy gets the same cluster
+    - kubernetes/hpo/food101-random.yaml
+    - kubernetes/hpo/food101-bayesian.yaml
+    - kubernetes/hpo/food101-tpe.yaml
+  target_val_accuracy: 0.70      # fixed before the runs; used for time-to-target
+  registered_model_name: food101-resnet50-hpo
+  reports_dir: reports/hpo
+  host_pauses:                   # laptop standby during a run, from Windows Kernel-Power events
+    - ["2026-12-17T21:25:42Z", "2026-12-17T22:01:47Z"]   # 506/507 (UTC); left out of wall time

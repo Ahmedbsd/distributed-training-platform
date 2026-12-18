@@ -1,0 +1,27 @@
+name: Set up the project
+description: Python 3.11 with a pip cache and the project's CPU-only dependencies
+
+inputs:
+  python-version:
+    description: Python version
+    default: "3.11"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: pip
+        cache-dependency-path: |
+          requirements.txt
+          requirements-dev.txt
+
+    # requirements.txt points pip at the PyTorch CPU index, so no CUDA wheels are downloaded.
+    - name: Install dependencies
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install -r requirements-dev.txt
+        python -m pip check
+        python -c "import torch; print('torch', torch.__version__, '| CUDA available:', torch.cuda.is_available())"

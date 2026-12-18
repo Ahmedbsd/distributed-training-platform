@@ -1,0 +1,11 @@
+# KServe's storage initializer downloads the serving bundle from MinIO with the credentials of the
+# predictor's service account. The Secret dtp-model-storage (keys AWS_ACCESS_KEY_ID and
+# AWS_SECRET_ACCESS_KEY, plus serving.kserve.io/s3-* annotations for the MinIO endpoint) is created
+# from .env by scripts/k8s_setup.ps1 and is never written to disk.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: food101-model-reader
+  namespace: serving
+secrets:
+  - name: dtp-model-storage

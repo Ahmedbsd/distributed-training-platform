@@ -1,0 +1,35 @@
+# Custom KServe runtime for torch.export (pt2) programs logged by MLflow 3 with torch 2.15 (CPU).
+# None of the stock runtimes can load them: kserve-torchserve ships torch 2.1 and needs a .mar
+# archive, kserve-tritonserver is a GPU-oriented image without pt2 support, and kserve-mlserver
+# brings its own MLflow/torch versions. This runtime is the KServe Python SDK (v0.21.0) plus the
+# project's preprocessing, on CPU torch.
+apiVersion: serving.kserve.io/v1alpha1
+kind: ServingRuntime
+metadata:
+  name: food101-pytorch-export
+  namespace: serving
+spec:
+  supportedModelFormats:
+    - name: pytorch-export
+      version: "2"
+      autoSelect: true
+  protocolVersions:
+    - v1
+  containers:
+    - name: kserve-container
+      image: dtp-inference:0.1.0
+      imagePullPolicy: IfNotPresent
+      args:
+        - --model_name={{.Name}}
+        - --model_dir=/mnt/models
+        - --http_port=8080
+      env:
+        - name: INFERENCE_THREADS     # torch threads per pod; matches the CPU limit
+          value: "1"
+      resources:
+        requests:
+          cpu: 500m
+          memory: 768Mi
+        limits:
+          cpu: "1"
+          memory: 1536Mi

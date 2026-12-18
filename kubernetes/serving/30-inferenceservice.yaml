@@ -1,0 +1,34 @@
+# The Food-101 classifier, served by KServe in Standard mode (plain Deployment + Service + HPA;
+# no Knative, no Istio). `scripts/serve.py deploy` sets storageUri to the bundle exported from the
+# MLflow model behind food101-resnet50-hpo@hpo-best, then applies this manifest.
+#
+# Autoscaling: Standard mode turns autoScaling into a HorizontalPodAutoscaler on CPU utilization
+# (minikube's metrics-server provides the metric). Scale to zero is not available in this mode.
+# KServe v0.21 builds the HPA's scaling behaviour from its own config (scale up at once) and does not
+# copy autoScaling.behavior, so scale-down follows the Kubernetes default 5-minute window.
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: food101-classifier
+  namespace: serving
+  annotations:
+    serving.kserve.io/deploymentMode: Standard
+    serving.kserve.io/autoscalerClass: hpa
+spec:
+  predictor:
+    serviceAccountName: food101-model-reader
+    minReplicas: 1
+    maxReplicas: 2                  # memory on this laptop's minikube node is the limit
+    autoScaling:
+      metrics:
+        - type: Resource
+          resource:
+            name: cpu
+            target:
+              type: Utilization
+              averageUtilization: 60  # percent of the 500m CPU request
+    model:
+      modelFormat:
+        name: pytorch-export
+      runtime: food101-pytorch-export
+      storageUri: s3://models/food101-resnet50-hpo/v1

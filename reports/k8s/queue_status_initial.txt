@@ -1,0 +1,21 @@
+ClusterQueue training-cluster-queue: admitted=1 pending=2 cpu 2/4, memory 4Gi/4Gi
+trainjob            workload                           queue           state     message
+------------------  ---------------------------------  --------------  --------  ----------------------------------------------------------------------
+food101-ddp2-p76bq  trainjob-food101-ddp2-p76bq-5089a  training-queue  Pending   couldn't assign flavors to pod set node: insufficient unused quota for
+                                                                                 cpu in flavor default-flavor, 2 more needed, insufficient unused quota
+                                                                                 for memory in flavor default-flavor, 4Gi more needed
+food101-oversized   trainjob-food101-oversized-70f07   training-queue  Pending   couldn't assign flavors to pod set node: insufficient quota for cpu in
+                                                                                 flavor default-flavor, previously considered podsets requests (0) +
+                                                                                 current podset request (6) > maximum capacity (4), insufficient unused
+                                                                                 quota for memory in flavor default-flavor, 3Gi more needed
+food101-sdk-ddp2    trainjob-food101-sdk-ddp2-b4822    training-queue  Admitted  The workload is admitted
+
+trainjob            status      nodes  steps                           created
+------------------  --------  -------  ------------------------------  ---------
+food101-sdk-ddp2    Created         2  node-0:Running, node-1:Running  11:51:07
+food101-ddp2-p76bq  Created         2  -                               11:51:09
+food101-oversized   Created         3  -                               11:51:10
+NAME                 QUEUE            SUSPENDED
+food101-ddp2-p76bq   training-queue   true
+food101-oversized    training-queue   true
+food101-sdk-ddp2     training-queue   false

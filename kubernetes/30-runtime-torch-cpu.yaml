@@ -1,0 +1,46 @@
+# PyTorch distributed runtime for CPU-only nodes: the project's training image, with
+# storage settings injected from the ConfigMap and Secret.
+# Trainer v2.4 sets torchrun's processes per pod from TrainJob spec.trainer.numProcPerNode;
+# when that is unset it uses the pod's CPU count.
+
+apiVersion: trainer.kubeflow.org/v1alpha1
+kind: ClusterTrainingRuntime
+metadata:
+  name: torch-distributed-cpu
+  labels:
+    trainer.kubeflow.org/framework: torch
+spec:
+  mlPolicy:
+    numNodes: 1
+    torch: {}
+  template:
+    spec:
+      replicatedJobs:
+        - name: node
+          template:
+            metadata:
+              labels:
+                trainer.kubeflow.org/trainjob-ancestor-step: trainer
+            spec:
+              template:
+                spec:
+                  # Pod-level, so Katib's injected metrics collector runs as the same user as the
+                  # trainer and both can write its marker files when a trial is stopped early.
+                  securityContext:
+                    runAsUser: 1000
+                    runAsGroup: 1000
+                    runAsNonRoot: true
+                  containers:
+                    - name: node
+                      image: dtp-trainer:0.1.0
+                      imagePullPolicy: IfNotPresent
+                      env:
+                        - name: TRAINJOB_NAME
+                          valueFrom:
+                            fieldRef:
+                              fieldPath: metadata.labels['jobset.sigs.k8s.io/jobset-name']
+                      envFrom:
+                        - configMapRef:
+                            name: dtp-storage
+                        - secretRef:
+                            name: dtp-minio-credentials

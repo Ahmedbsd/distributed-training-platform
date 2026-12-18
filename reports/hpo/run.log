@@ -1,0 +1,115 @@
+Created food101-random (random)
+22:53:54  food101-random-7qj9zj65      Running
+22:53:54  food101-random-d7qwwh7v      Running
+22:58:41  food101-random-d7qwwh7v      Succeeded
+22:58:56  food101-random-7qj9zj65      Succeeded
+22:58:56  food101-random-w7wfgdr4      Running
+22:59:11  food101-random-5xlwp2wg      Running
+23:03:57  food101-random-5xlwp2wg      Succeeded
+23:04:12  food101-random-w7wfgdr4      Succeeded
+23:04:12  food101-random-zpvlfrmf      Running
+23:04:27  food101-random-jfdc7sm5      Running
+23:07:12  food101-random-zpvlfrmf      EarlyStopped
+23:07:27  food101-random-jfdc7sm5      EarlyStopped
+23:07:42  food101-random-nhqx44hv      Created
+23:07:57  food101-random-lp742vpz      Created
+23:08:42  food101-random-lp742vpz      Running
+23:08:42  food101-random-nhqx44hv      Running
+23:13:15  food101-random-lp742vpz      EarlyStopped
+23:14:00  food101-random-7cnsbwq8      Running
+23:17:01  food101-random-7txhbj8k      Running
+23:17:01  food101-random-nhqx44hv      Succeeded
+23:18:01  food101-random-7cnsbwq8      EarlyStopped
+23:20:01  food101-random-7txhbj8k      EarlyStopped
+food101-random: Succeeded
+
+Created food101-bayesian (bayesianoptimization)
+23:21:16  food101-bayesian-g962fxcs    Running
+23:21:16  food101-bayesian-sf82mzhp    Running
+23:28:50  food101-bayesian-g962fxcs    Succeeded
+23:28:50  food101-bayesian-sf82mzhp    Succeeded
+23:29:20  food101-bayesian-gw6lxpcw    Running
+23:29:20  food101-bayesian-kqdjs8xg    Running
+23:37:22  food101-bayesian-kqdjs8xg    Succeeded
+23:37:37  food101-bayesian-gw6lxpcw    Succeeded
+23:38:22  food101-bayesian-9zzwbz9j    Running
+23:38:22  food101-bayesian-cjh459nc    Running
+23:41:53  food101-bayesian-cjh459nc    EarlyStopped
+23:44:08  food101-bayesian-9zzwbz9j    Succeeded
+23:44:08  food101-bayesian-f85l6wmr    Running
+23:45:09  food101-bayesian-nqddgp7b    Running
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\scripts\hpo.py", line 304, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\scripts\hpo.py", line 297, in main
+    {"run": cmd_run, "status": cmd_status, "report": cmd_report, "register": cmd_register}[
+  File "C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\scripts\hpo.py", line 94, in cmd_run
+    state = wait_for(view, name, args.timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\scripts\hpo.py", line 77, in wait_for
+    raise TimeoutError(f"{name} did not finish within {timeout:.0f}s")
+TimeoutError: food101-bayesian did not finish within 5400s
+exit 1
+--- rerun Thu Dec 17 11:15:14 UTC 2026 ---
+exit 0
+Created food101-bayesian (bayesianoptimization)
+11:20:21  food101-bayesian-bckb755d    Running
+11:20:21  food101-bayesian-x8d5n8kk    Running
+12:05:45  food101-bayesian-bckb755d    Succeeded
+12:06:00  food101-bayesian-f2wsz4n7    Running
+12:06:00  food101-bayesian-x8d5n8kk    Succeeded
+12:06:30  food101-bayesian-prhsn26v    Running
+--- stopped Thu Dec 17 12:35:24 UTC 2026: host overloaded (100% CPU, ~0 GB free RAM); bayesian deleted ---
+--- rerun 2026-12-17T20:50:03.5028986+00:00 ---
+Created food101-bayesian (bayesianoptimization)
+20:52:12  food101-bayesian-jv9gx2xq    Running
+20:52:12  food101-bayesian-qx6cwz2c    Running
+20:57:59  food101-bayesian-jv9gx2xq    Succeeded
+20:57:59  food101-bayesian-qx6cwz2c    Succeeded
+20:58:44  food101-bayesian-qk2twx6f    Running
+20:58:44  food101-bayesian-t4jqmftl    Running
+21:06:16  food101-bayesian-t4jqmftl    Succeeded
+21:06:31  food101-bayesian-qk2twx6f    Succeeded
+21:07:32  food101-bayesian-crshdthp    Running
+21:07:32  food101-bayesian-rgvwgmxv    Running
+21:11:48  food101-bayesian-rgvwgmxv    EarlyStopped
+21:13:18  food101-bayesian-dgx28fvl    Running
+21:14:49  food101-bayesian-crshdthp    Succeeded
+21:16:49  food101-bayesian-tqc9gwvv    Running
+21:20:57  food101-bayesian-dgx28fvl    Succeeded
+21:23:12  food101-bayesian-99hvj2qf    Running
+21:23:42  food101-bayesian-tqc9gwvv    Succeeded
+21:24:42  food101-bayesian-zxjc72nn    Running
+22:08:56  food101-bayesian-99hvj2qf    Succeeded
+22:10:26  food101-bayesian-zxjc72nn    Succeeded
+food101-bayesian: Succeeded
+
+Created food101-tpe (tpe)
+22:10:56  food101-tpe-gvmgxh4q         Running
+22:10:56  food101-tpe-wb4b5jlz         Running
+22:17:00  food101-tpe-gvmgxh4q         Succeeded
+22:17:15  food101-tpe-qslv46ms         Running
+22:17:15  food101-tpe-wb4b5jlz         Succeeded
+22:17:30  food101-tpe-g68kz44v         Running
+22:23:01  food101-tpe-qslv46ms         Succeeded
+22:23:16  food101-tpe-7nkvzx22         Running
+22:23:16  food101-tpe-g68kz44v         Succeeded
+22:23:31  food101-tpe-jwvqtw97         Running
+22:26:01  food101-tpe-7nkvzx22         EarlyStopped
+22:26:01  food101-tpe-jwvqtw97         EarlyStopped
+22:26:31  food101-tpe-z462wlzx         Created
+22:26:46  food101-tpe-6llmr542         Created
+22:27:01  food101-tpe-z462wlzx         Running
+22:27:16  food101-tpe-6llmr542         Running
+22:29:31  food101-tpe-z462wlzx         EarlyStopped
+22:29:46  food101-tpe-6llmr542         EarlyStopped
+22:30:01  food101-tpe-z9pjnmhj         Created
+22:30:31  food101-tpe-kfq42z5r         Created
+22:31:01  food101-tpe-kfq42z5r         Running
+22:31:01  food101-tpe-z9pjnmhj         Running
+22:33:32  food101-tpe-kfq42z5r         EarlyStopped
+22:33:32  food101-tpe-z9pjnmhj         EarlyStopped
+food101-tpe: Succeeded
+
+exit 0

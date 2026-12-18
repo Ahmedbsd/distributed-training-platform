@@ -1,0 +1,19 @@
+# Model serving (Phase 7): which registered model to serve and where the serving bundle goes.
+# `scripts/serve.py export` turns the MLflow model into a bundle (model.pt2 + serving.json) in
+# MinIO; KServe's storage initializer copies that bundle into the predictor pod at /mnt/models.
+
+model:
+  registered_name: food101-resnet50-hpo
+  alias: hpo-best                # set by `scripts/hpo.py register` on the best Katib trial
+  tracking_uri: http://127.0.0.1:5000
+
+bundle:
+  bucket: models
+  prefix: food101-resnet50-hpo   # objects go to <prefix>/v<version>/
+  local_dir: models/serving      # local copy, used by the FastAPI server
+  dataset_metadata: food101/shards/metadata.json   # in the shards bucket: classes and normalization
+
+kserve:
+  namespace: serving
+  name: food101-classifier
+  manifest: kubernetes/serving/30-inferenceservice.yaml

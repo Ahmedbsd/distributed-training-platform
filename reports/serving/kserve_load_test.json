@@ -1,0 +1,13 @@
+{
+  "seconds": 195.0,
+  "concurrency": 4,
+  "requests": 2832,
+  "errors": 0,
+  "throughput_rps": 14.52,
+  "latency_ms_p50": 262.5,
+  "latency_ms_p95": 411.9,
+  "requests_per_pod": {
+    "food101-classifier-predictor-5dc5dfd867-6v2pr": 1977,
+    "food101-classifier-predictor-5dc5dfd867-b2jrc": 855
+  }
+}

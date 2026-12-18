@@ -1,0 +1,239 @@
+# CI for the distributed training & HPO platform. Everything runs on GitHub-hosted Ubuntu CPU
+# runners: no GPU, no access to the local MinIO/MLflow/minikube, no deployment, and no repository
+# secrets (Docker images are built and tested but not pushed).
+#
+#   quality ──┬── tests ───┐
+#             └── smoke ───┴── docker
+#
+# quality  ruff lint + format check, YAML manifests parse
+# tests    pytest (tests needing MinIO, the DVC dataset or the KServe SDK skip themselves)
+# smoke    scripts/ci_smoke.py: synthetic data -> 2-worker DDP training -> checkpoints -> resume
+#          -> MLflow model -> serving bundle -> FastAPI inference over HTTP
+# docker   build the training and inference images; run the trainer image; serve the smoke
+#          test's model with the inference image (KServe protocol) and query it
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+
+jobs:
+  quality:
+    name: Code quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install ruff (version pinned in requirements-dev.txt)
+        run: python -m pip install "$(grep -E '^ruff==' requirements-dev.txt | cut -d' ' -f1)" pyyaml
+      - name: Lint
+        run: ruff check --output-format=github .
+      - name: Format
+        run: ruff format --check --diff .
+      - name: YAML files parse
+        run: |
+          python - <<'EOF'
+          import pathlib, yaml
+          files = [p for d in ("configs", "kubernetes", ".github") for p in pathlib.Path(d).rglob("*.y*ml")]
+          for path in files:
+              list(yaml.safe_load_all(path.read_text(encoding="utf-8")))
+          print(f"{len(files)} YAML files OK")
+          EOF
+
+  tests:
+    name: Unit tests
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-project
+      - name: Health check
+        run: python scripts/health_check.py
+      - name: Pytest
+        run: python -m pytest -rs --junitxml=test-results/junit.xml
+      - name: Test summary
+        if: ${{ !cancelled() }}
+        run: python scripts/ci_summary.py tests test-results/junit.xml
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 14
+
+  smoke:
+    name: CPU training & inference smoke test
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-project
+      - name: Smoke test
+        run: python scripts/ci_smoke.py
+      - name: Smoke summary
+        if: ${{ !cancelled() }}
+        run: python scripts/ci_summary.py smoke ci-artifacts/smoke_report.json
+      # Reports, metrics and logs only: the weights come from random initialization and a
+      # synthetic dataset, so they are not worth keeping (two step checkpoints are ~360 MiB).
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: smoke-report
+          path: |
+            ci-artifacts/smoke_report.json
+            ci-artifacts/uvicorn.log
+            ci-artifacts/checkpoints/ci-smoke/metrics.json
+            ci-artifacts/bundle/serving.json
+            ci-artifacts/data/shards/metadata.json
+          retention-days: 14
+      # Passed to the docker job, which serves this model with the inference image.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: serving-bundle
+          path: ci-artifacts/bundle/
+          retention-days: 1
+
+  docker:
+    name: Docker images
+    needs: [tests, smoke]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build training image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/trainer.Dockerfile
+          tags: dtp-trainer:ci
+          load: true
+          push: false
+          cache-from: type=gha,scope=trainer
+          cache-to: type=gha,scope=trainer,mode=max
+
+      - name: Check training image
+        run: |
+          docker run --rm dtp-trainer:ci python -c "import torch, torchvision, src.training.train; \
+          assert not torch.cuda.is_available(); print('torch', torch.__version__, 'CPU only')"
+          docker run --rm dtp-trainer:ci python -m src.training.train --help > /dev/null
+          docker run --rm dtp-trainer:ci python -m src.training.train --config configs/k8s.yaml --help > /dev/null
+
+      - name: Build inference image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/inference.Dockerfile
+          tags: dtp-inference:ci
+          load: true
+          push: false
+          cache-from: |
+            type=gha,scope=inference
+            type=gha,scope=trainer
+          cache-to: type=gha,scope=inference,mode=max
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: serving-bundle
+          path: bundle
+
+      - name: Serve the smoke-test model with the inference image
+        run: |
+          docker run -d --name predictor -p 8080:8080 -v "$PWD/bundle:/mnt/models:ro" \
+            dtp-inference:ci --model_name=food101-classifier --model_dir=/mnt/models --http_port=8080
+          for _ in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8080/v1/models/food101-classifier > /dev/null && break
+            sleep 2
+          done
+          curl -sSf http://127.0.0.1:8080/v1/models/food101-classifier; echo
+          python3 - <<'EOF'
+          import base64, io, json, urllib.error, urllib.request
+          import struct, zlib
+
+          def png(width, height, rgb):  # a solid-colour PNG without third-party packages
+              row = b"\x00" + bytes(rgb) * width
+              raw = zlib.compress(row * height)
+              def chunk(tag, data):
+                  return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
+              header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+              return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", raw) + chunk(b"IEND", b"")
+
+          url = "http://127.0.0.1:8080/v1/models/food101-classifier:predict"
+          def post(body):
+              request = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(request, timeout=60) as response:
+                      return response.status, json.loads(response.read())
+              except urllib.error.HTTPError as error:
+                  return error.code, json.loads(error.read())
+
+          image = base64.b64encode(png(120, 80, (200, 40, 30))).decode()
+          status, body = post({"instances": [{"image": {"b64": image}}, {"image": {"b64": image}}], "top_k": 2})
+          print(json.dumps(body, indent=2))
+          assert status == 200, status
+          assert len(body["predictions"]) == 2 and len(body["predictions"][0]["top_k"]) == 2
+          assert body["model_version"] == "ci-smoke/0"
+          status, body = post({"instances": [{"image": {"b64": base64.b64encode(b"not an image").decode()}}]})
+          assert status == 400, (status, body)
+          print("KServe v1 predict OK; invalid image -> 400")
+          EOF
+
+      - name: KServe SDK tests inside the inference image
+        run: |
+          docker run --rm -v "$PWD/tests:/app/tests:ro" --entrypoint sh dtp-inference:ci -c \
+            "pip install -q --user pytest && python -m pytest -q -p no:cacheprovider /app/tests/test_kserve_model.py"
+
+      - name: Predictor logs
+        if: ${{ !cancelled() }}
+        run: docker logs predictor 2>&1 | tail -n 50 || true
+
+      - name: Image report
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess
+          def inspect(tag):
+              out = subprocess.run(["docker", "image", "inspect", tag], capture_output=True, text=True)
+              return json.loads(out.stdout)[0] if out.returncode == 0 else None
+          rows = []
+          for tag, check in (("dtp-trainer:ci", "imports, CLI --help, CPU-only torch"),
+                             ("dtp-inference:ci", "served the smoke model; KServe SDK tests")):
+              info = inspect(tag)
+              if info:
+                  rows.append({"image": tag, "id": info["Id"], "size": f"{info['Size'] / 2**30:.2f} GiB",
+                               "layers": len(info["RootFS"]["Layers"]), "check": check})
+          json.dump(rows, open("docker-build.json", "w"), indent=2)
+          EOF
+          docker history --no-trunc --format '{{.Size}}\t{{.CreatedBy}}' dtp-trainer:ci > trainer-history.txt
+          docker history --no-trunc --format '{{.Size}}\t{{.CreatedBy}}' dtp-inference:ci > inference-history.txt
+          python3 scripts/ci_summary.py docker docker-build.json
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: docker-build
+          path: |
+            docker-build.json
+            trainer-history.txt
+            inference-history.txt
+          retention-days: 14

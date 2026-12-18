@@ -1,0 +1,109 @@
+{
+  "run_name": "ddp-4w",
+  "started": "2026-12-15T17:34:16",
+  "succeeded": true,
+  "total_seconds": 208.49,
+  "attempts": [
+    {
+      "attempt": 0,
+      "port": 62786,
+      "status": "completed",
+      "seconds": 208.49,
+      "resources": {
+        "samples": 205,
+        "peak_rss_gb": 3.355,
+        "peak_worker_rss_gb": 0.844,
+        "avg_rss_gb": 3.056,
+        "avg_cpu_percent_of_machine": 54.0,
+        "peak_cpu_percent_of_machine": 64.0,
+        "min_system_available_gb": 0.07,
+        "memory_limit_exceeded": false
+      },
+      "error": null
+    }
+  ],
+  "metrics": {
+    "status": "completed",
+    "attempt": 0,
+    "world_size": 4,
+    "threads_per_worker": 1,
+    "steps_per_epoch": 100,
+    "global_step": 100,
+    "total_params": 23528522,
+    "trainable_params": 23528522,
+    "resumed_from": null,
+    "sync_checks": [
+      {
+        "at": "first step",
+        "global_step": 1,
+        "max_divergence": 0.0
+      },
+      {
+        "at": "end of training",
+        "global_step": 100,
+        "max_divergence": 0.0
+      }
+    ],
+    "best_val_accuracy": 0.62,
+    "wall_seconds_this_attempt": 197.98,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.7233434315025806,
+        "train_accuracy": 0.426875,
+        "train_samples": 1600,
+        "train_seconds": 187.47,
+        "throughput_img_s": 8.53,
+        "val_loss": 1.2778257977962495,
+        "val_accuracy": 0.62,
+        "val_samples": 400
+      }
+    ]
+  },
+  "config": {
+    "run_name": "ddp-4w",
+    "shards_dir": "data/shards/food101",
+    "reports_dir": "reports/training",
+    "model": {
+      "name": "resnet50",
+      "num_classes": "auto",
+      "pretrained": true,
+      "freeze_backbone": false
+    },
+    "training": {
+      "device": "cpu",
+      "epochs": 1,
+      "batch_size": 4,
+      "learning_rate": 0.01,
+      "momentum": 0.9,
+      "weight_decay": 0.0001,
+      "optimizer": "sgd",
+      "input_size": 128,
+      "max_steps_per_epoch": null,
+      "log_every_steps": 25,
+      "seed": 42,
+      "num_workers": 0
+    },
+    "checkpoint": {
+      "dir": "checkpoints",
+      "every_steps": 25,
+      "keep_last": 3,
+      "resume": true
+    },
+    "distributed": {
+      "backend": "gloo",
+      "world_size": 4,
+      "master_addr": "127.0.0.1",
+      "master_port": 0,
+      "threads_per_worker": "auto",
+      "timeout_seconds": 120,
+      "max_restarts": 0,
+      "memory_limit_gb": 8
+    },
+    "fault_injection": {
+      "enabled": false,
+      "rank": 1,
+      "step": 10
+    }
+  }
+}

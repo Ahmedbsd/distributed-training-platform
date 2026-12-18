@@ -1,0 +1,11 @@
+{
+  "num_classes": 10,
+  "num_images": 2000,
+  "train_images": 1600,
+  "val_images": 400,
+  "train_shards": 8,
+  "val_shards": 2,
+  "shard_size": 200,
+  "shards_total_mb": 48.67,
+  "image_size": 224
+}

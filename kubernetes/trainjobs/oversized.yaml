@@ -1,0 +1,27 @@
+# Asks for 3 x 2 CPUs: more than the ClusterQueue's 4-CPU quota, so Kueue never admits it.
+# The TrainJob stays suspended and its Workload reports why.
+#   kubectl create -f kubernetes/trainjobs/oversized.yaml
+
+apiVersion: trainer.kubeflow.org/v1alpha1
+kind: TrainJob
+metadata:
+  name: food101-oversized
+  namespace: training
+  labels:
+    kueue.x-k8s.io/queue-name: training-queue
+spec:
+  runtimeRef:
+    apiGroup: trainer.kubeflow.org
+    kind: ClusterTrainingRuntime
+    name: torch-distributed-cpu
+  trainer:
+    numNodes: 3
+    numProcPerNode: 1
+    resourcesPerNode:
+      requests:
+        cpu: "2"
+        memory: 1Gi
+      limits:
+        cpu: "2"
+        memory: 1Gi
+    command: ["sh", "-c", "echo should never be admitted"]

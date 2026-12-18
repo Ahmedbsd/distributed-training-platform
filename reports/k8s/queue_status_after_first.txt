@@ -1,0 +1,15 @@
+ClusterQueue training-cluster-queue: admitted=1 pending=1 cpu 4/4, memory 4Gi/4Gi
+trainjob            workload                           queue           state     message
+------------------  ---------------------------------  --------------  --------  ----------------------------------------------------------------------
+food101-ddp2-p76bq  trainjob-food101-ddp2-p76bq-5089a  training-queue  Admitted  The workload is admitted
+food101-oversized   trainjob-food101-oversized-70f07   training-queue  Pending   couldn't assign flavors to pod set node: insufficient quota for cpu in
+                                                                                 flavor default-flavor, previously considered podsets requests (0) +
+                                                                                 current podset request (6) > maximum capacity (4), insufficient unused
+                                                                                 quota for memory in flavor default-flavor, 3Gi more needed
+food101-sdk-ddp2    trainjob-food101-sdk-ddp2-b4822    training-queue  Finished  jobset completed successfully
+
+trainjob            status      nodes  steps                               created
+------------------  --------  -------  ----------------------------------  ---------
+food101-sdk-ddp2    Complete        2  node-0:Succeeded, node-1:Succeeded  11:51:07
+food101-ddp2-p76bq  Created         2  node-0:Running, node-1:Running      11:51:09
+food101-oversized   Created         3  -                                   11:51:10

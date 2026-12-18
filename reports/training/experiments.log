@@ -1,0 +1,199 @@
+﻿=== single-1w (1/1): --run-name single-1w --fresh --world-size 1 --batch-size 16 --epochs 1 --set training.input_size=128 training.log_every_steps=25 checkpoint.every_steps=25
+Downloading: "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" to C:\Users\PC/.cache\torch\hub\checkpoints\resnet50-11ad3fa6.pth
+17:27:47 [launcher] Attempt 0: starting 1 worker(s) on 127.0.0.1:63693
+17:27:53 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 1, 4 threads/worker, 100 steps/epoch x 16 per worker
+17:27:54 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+17:28:31 [rank 0] epoch 1 step 25/100 loss 1.7801 lr 0.00854 10.5 img/s per worker
+17:28:31 [rank 0] Saved checkpoint step_00000025.pt
+17:29:11 [rank 0] epoch 1 step 50/100 loss 0.9485 lr 0.00500 10.2 img/s per worker
+17:29:11 [rank 0] Saved checkpoint step_00000050.pt
+17:29:51 [rank 0] epoch 1 step 75/100 loss 1.0020 lr 0.00146 10.1 img/s per worker
+17:29:52 [rank 0] Saved checkpoint step_00000075.pt
+17:30:32 [rank 0] epoch 1 step 100/100 loss 0.7969 lr 0.00000 10.0 img/s per worker
+17:30:32 [rank 0] Saved checkpoint step_00000100.pt
+17:30:45 [rank 0] epoch 1 done: train loss 1.2853 acc 0.578 | val loss 0.8083 acc 0.720 | 159.8s, 10.0 img/s
+17:30:46 [rank 0] Saved checkpoint step_00000100.pt
+17:30:46 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+17:30:46 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\single-1w.json
+=== single-1w exit 0 in 194s
+=== ddp-2w (1/1): --run-name ddp-2w --fresh --world-size 2 --batch-size 8 --epochs 1 --set training.input_size=128 training.log_every_steps=25 checkpoint.every_steps=25
+17:30:52 [launcher] Attempt 0: starting 2 worker(s) on 127.0.0.1:58996
+17:30:59 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 100 steps/epoch x 8 per worker
+17:31:01 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+17:31:44 [rank 0] epoch 1 step 25/100 loss 1.7480 lr 0.00854 4.4 img/s per worker
+17:31:44 [rank 0] Saved checkpoint step_00000025.pt
+17:32:28 [rank 0] epoch 1 step 50/100 loss 1.3267 lr 0.00500 4.5 img/s per worker
+17:32:29 [rank 0] Saved checkpoint step_00000050.pt
+17:33:13 [rank 0] epoch 1 step 75/100 loss 1.7981 lr 0.00146 4.5 img/s per worker
+17:33:13 [rank 0] Saved checkpoint step_00000075.pt
+17:33:56 [rank 0] epoch 1 step 100/100 loss 0.9271 lr 0.00000 4.5 img/s per worker
+17:33:56 [rank 0] Saved checkpoint step_00000100.pt
+17:34:07 [rank 0] epoch 1 done: train loss 1.4627 acc 0.512 | val loss 0.9323 acc 0.700 | 177.0s, 9.0 img/s
+17:34:08 [rank 0] Saved checkpoint step_00000100.pt
+17:34:08 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+17:34:09 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\ddp-2w.json
+=== ddp-2w exit 0 in 202s
+=== ddp-4w (1/1): --run-name ddp-4w --fresh --world-size 4 --batch-size 4 --epochs 1 --set training.input_size=128 training.log_every_steps=25 checkpoint.every_steps=25 distributed.memory_limit_gb=8
+17:34:16 [launcher] Attempt 0: starting 4 worker(s) on 127.0.0.1:62786
+17:34:25 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 4, 1 threads/worker, 100 steps/epoch x 4 per worker
+17:34:28 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+17:35:15 [rank 0] epoch 1 step 25/100 loss 1.8741 lr 0.00854 2.0 img/s per worker
+17:35:15 [rank 0] Saved checkpoint step_00000025.pt
+17:36:01 [rank 0] epoch 1 step 50/100 loss 1.9276 lr 0.00500 2.1 img/s per worker
+17:36:01 [rank 0] Saved checkpoint step_00000050.pt
+17:36:47 [rank 0] epoch 1 step 75/100 loss 1.4020 lr 0.00146 2.1 img/s per worker
+17:36:47 [rank 0] Saved checkpoint step_00000075.pt
+17:37:33 [rank 0] epoch 1 step 100/100 loss 0.9178 lr 0.00000 2.1 img/s per worker
+17:37:33 [rank 0] Saved checkpoint step_00000100.pt
+17:37:43 [rank 0] epoch 1 done: train loss 1.7233 acc 0.427 | val loss 1.2778 acc 0.620 | 187.5s, 8.5 img/s
+17:37:43 [rank 0] Saved checkpoint step_00000100.pt
+17:37:43 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+17:37:45 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\ddp-4w.json
+=== ddp-4w exit 0 in 216s
+=== resume-demo (1/2): --run-name resume-demo --fresh --world-size 1 --batch-size 16 --epochs 1 --set training.input_size=128 training.log_every_steps=25 checkpoint.every_steps=25 training.max_steps_per_epoch=20
+17:37:52 [launcher] Attempt 0: starting 1 worker(s) on 127.0.0.1:58505
+17:37:58 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 1, 4 threads/worker, 20 steps/epoch x 16 per worker
+17:37:59 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+17:38:28 [rank 0] epoch 1 step 20/20 loss 2.0575 lr 0.00000 10.4 img/s per worker
+17:38:40 [rank 0] epoch 1 done: train loss 2.2038 acc 0.203 | val loss 2.1013 acc 0.312 | 30.8s, 10.4 img/s
+17:38:41 [rank 0] Saved checkpoint step_00000020.pt
+17:38:41 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+17:38:42 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\resume-demo.json
+=== resume-demo exit 0 in 57s
+=== resume-demo (2/2): --run-name resume-demo --world-size 1 --batch-size 16 --epochs 2 --set training.input_size=128 training.log_every_steps=25 checkpoint.every_steps=25 training.max_steps_per_epoch=20
+17:38:47 [launcher] Attempt 0: starting 1 worker(s) on 127.0.0.1:59585
+17:38:53 [rank 0] Resumed from step_00000020.pt (epoch 1, step 0/20, global step 20)
+17:38:53 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 1, 4 threads/worker, 20 steps/epoch x 16 per worker
+17:38:55 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+17:39:02 [rank 0] Saved checkpoint step_00000025.pt
+17:39:26 [rank 0] epoch 2 step 20/20 loss 1.8773 lr 0.00000 9.8 img/s per worker
+17:39:38 [rank 0] epoch 2 done: train loss 1.9804 acc 0.431 | val loss 1.9092 acc 0.458 | 32.8s, 9.8 img/s
+17:39:38 [rank 0] Saved checkpoint step_00000040.pt
+17:39:38 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+17:39:39 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\resume-demo.json
+=== resume-demo exit 0 in 58s
+=== recovery-reference (1/1): --run-name recovery-reference --fresh --world-size 2 --batch-size 8 --epochs 1 --set training.input_size=128 training.max_steps_per_epoch=30 training.log_every_steps=5 checkpoint.every_steps=10
+17:39:45 [launcher] Attempt 0: starting 2 worker(s) on 127.0.0.1:61009
+17:39:52 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 30 steps/epoch x 8 per worker
+17:39:54 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+17:40:01 [rank 0] epoch 1 step 5/30 loss 2.2306 lr 0.00933 4.4 img/s per worker
+17:40:09 [rank 0] epoch 1 step 10/30 loss 2.2817 lr 0.00750 4.6 img/s per worker
+17:40:10 [rank 0] Saved checkpoint step_00000010.pt
+17:40:18 [rank 0] epoch 1 step 15/30 loss 2.1395 lr 0.00500 4.7 img/s per worker
+17:40:26 [rank 0] epoch 1 step 20/30 loss 2.0307 lr 0.00250 4.7 img/s per worker
+17:40:26 [rank 0] Saved checkpoint step_00000020.pt
+17:40:34 [rank 0] epoch 1 step 25/30 loss 1.9957 lr 0.00067 4.7 img/s per worker
+17:40:43 [rank 0] epoch 1 step 30/30 loss 1.9491 lr 0.00000 4.7 img/s per worker
+17:40:43 [rank 0] Saved checkpoint step_00000030.pt
+17:40:54 [rank 0] epoch 1 done: train loss 2.1522 acc 0.252 | val loss 2.1012 acc 0.407 | 51.5s, 9.3 img/s
+17:40:55 [rank 0] Saved checkpoint step_00000030.pt
+17:40:55 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+17:40:56 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\recovery-reference.json
+=== recovery-reference exit 0 in 77s
+=== recovery-crash (1/1): --run-name recovery-crash --fresh --world-size 2 --batch-size 8 --epochs 1 --max-restarts 1 --set training.input_size=128 training.max_steps_per_epoch=30 training.log_every_steps=5 checkpoint.every_steps=10 fault_injection.enabled=true fault_injection.rank=1 fault_injection.step=25
+17:41:02 [launcher] Attempt 0: starting 2 worker(s) on 127.0.0.1:61027
+17:41:08 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 30 steps/epoch x 8 per worker
+17:41:10 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+17:41:17 [rank 0] epoch 1 step 5/30 loss 2.2306 lr 0.00933 4.3 img/s per worker
+17:41:25 [rank 0] epoch 1 step 10/30 loss 2.2817 lr 0.00750 4.6 img/s per worker
+17:41:26 [rank 0] Saved checkpoint step_00000010.pt
+17:41:35 [rank 0] epoch 1 step 15/30 loss 2.1395 lr 0.00500 4.5 img/s per worker
+17:41:44 [rank 0] epoch 1 step 20/30 loss 2.0307 lr 0.00250 4.5 img/s per worker
+17:41:44 [rank 0] Saved checkpoint step_00000020.pt
+17:41:52 [rank 1] Simulated failure: rank 1 crashing at global step 25
+17:41:52 [rank 0] epoch 1 step 25/30 loss 1.9957 lr 0.00067 4.5 img/s per worker
+W1215 17:41:53.221000 8248 .venv\Lib\site-packages\torch\multiprocessing\spawn.py:174] Terminating process 25604 via signal SIGTERM
+17:41:53 [launcher] Attempt 0 failed: process 1 terminated with exit code 17
+17:41:53 [launcher] Restarting from the last valid checkpoint (1 restart(s) left)
+17:41:53 [launcher] Attempt 1: starting 2 worker(s) on 127.0.0.1:52507
+17:42:00 [rank 0] Resumed from step_00000020.pt (epoch 0, step 20/30, global step 20)
+17:42:00 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 30 steps/epoch x 8 per worker
+17:42:02 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+17:42:09 [rank 0] epoch 1 step 25/30 loss 1.9957 lr 0.00067 4.3 img/s per worker
+17:42:18 [rank 0] epoch 1 step 30/30 loss 1.9491 lr 0.00000 4.5 img/s per worker
+17:42:18 [rank 0] Saved checkpoint step_00000030.pt
+17:42:29 [rank 0] epoch 1 done: train loss 2.0603 acc 0.344 | val loss 2.1012 acc 0.407 | 18.3s, 8.8 img/s
+17:42:29 [rank 0] Saved checkpoint step_00000030.pt
+17:42:29 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+17:42:31 [train] Succeeded after 2 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\training\recovery-crash.json
+=== recovery-crash exit 0 in 95s
+=== fsdp-resnet50: --mode resnet50 --world-size 2 --steps 6 --batch-size 8 --input-size 128
+17:42:36 [launcher] Attempt 0: starting 2 worker(s) on 127.0.0.1:52523
+17:42:50 [rank 0] FSDP ResNet-50 step 1/6 loss 2.5398 5.53s
+17:42:55 [rank 0] FSDP ResNet-50 step 2/6 loss 2.3774 5.26s
+17:42:59 [rank 0] FSDP ResNet-50 step 3/6 loss 7.6843 3.69s
+17:43:03 [rank 0] FSDP ResNet-50 step 4/6 loss 8.7631 3.53s
+17:43:06 [rank 0] FSDP ResNet-50 step 5/6 loss 6.8060 3.31s
+17:43:09 [rank 0] FSDP ResNet-50 step 6/6 loss 12.5866 3.34s
+{
+  "mode": "resnet50",
+  "world_size": 2,
+  "support": {
+    "torch": "2.15.0+cpu",
+    "gloo": true,
+    "fsdp2_fully_shard": true,
+    "fsdp1_class": true,
+    "distributed_checkpoint": true,
+    "supported": true
+  },
+  "status": "completed",
+  "error": null,
+  "seconds": 34.73,
+  "ranks": [
+    {
+      "steps": 6,
+      "losses_rank0": [
+        2.5398,
+        2.3774,
+        7.6843,
+        8.7631,
+        6.806,
+        12.5866
+      ],
+      "mean_step_seconds": 3.827,
+      "throughput_img_s": 4.18,
+      "local_param_bytes": 47057044,
+      "full_param_bytes": 94114088
+    },
+    {
+      "steps": 6,
+      "losses_rank0": [
+        2.2934,
+        3.1597,
+        5.7798,
+        10.0108,
+        5.9366,
+        12.9245
+      ],
+      "mean_step_seconds": 3.827,
+      "throughput_img_s": 4.18,
+      "local_param_bytes": 47057044,
+      "full_param_bytes": 94114088
+    }
+  ],
+  "report_path": "C:\\Users\\PC\\Desktop\\PROJET MLOP\\distributed-training-platform\\reports\\fsdp\\resnet50_ws2.json"
+}
+# Phase 3 training results
+Machine: Intel i7-10610U (4 cores / 8 threads), 16 GB RAM, CPU only, PyTorch 2.15.0+cpu. ResNet-50 pretrained on ImageNet, full fine-tuning, 128px input, 10 Food-101 classes (1,600 train / 400 val images).
+## Scaling (same global batch of 16, one epoch)
+| Run | Workers | Batch/worker | Threads/worker | Train img/s | Epoch time (s) | Wall time (s) | Val acc | Peak RSS all workers (GB) | Peak RSS per worker (GB) | Avg CPU (% machine) | Param sync |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| single-1w | 1 | 16 | 4 | 10.01 | 159.82 | 179.3 | 0.720 | 1.06 | 1.06 | 47.8 | 0.0 |
+| ddp-2w | 2 | 8 | 2 | 9.04 | 176.96 | 196.23 | 0.700 | 1.92 | 0.962 | 49.1 | 0.0 |
+| ddp-4w | 4 | 4 | 1 | 8.53 | 187.47 | 208.49 | 0.620 | 3.355 | 0.844 | 54.0 | 0.0 |
+## Resume from checkpoint (second launch with `--epochs 2`)
+- Resumed from: `{'checkpoint': 'step_00000020.pt', 'epoch': 1, 'step_in_epoch': 0, 'global_step': 20}`
+- Epoch history: epoch 1: train loss 2.204, val acc 0.312; epoch 2: train loss 1.980, val acc 0.458
+## Worker failure and recovery (2 workers, rank 1 crashes at step 25)
+| Attempt | Status | Seconds | Error |
+|---|---|---|---|
+| 0 | failed | 51.17 | process 1 terminated with exit code 17 |
+| 1 | completed | 38.11 |  |
+- Resumed from: `{'checkpoint': 'step_00000020.pt', 'epoch': 0, 'step_in_epoch': 20, 'global_step': 20}`
+- Final global step: 30
+- Final weights vs. an uninterrupted reference run: max abs difference 0.0 (identical: True)
+## FSDP2 (`fully_shard`) on CPU / Gloo, ResNet-50, 2 workers
+- Status: completed, 6 steps, losses (rank 0): [2.5398, 2.3774, 7.6843, 8.7631, 6.806, 12.5866]
+- Mean step time: 3.827 s, throughput 4.18 img/s
+- Parameters held per rank: 44.9 MB of 89.8 MB
+- Peak RSS all workers: 1.519 GB

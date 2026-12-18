@@ -1,0 +1,32 @@
+# Two-pod DDP fine-tuning of ResNet-50 on the Food-101 subset, admitted through Kueue.
+# Uses the whole ClusterQueue quota (4 CPU, 4 GiB), so a second job waits until this one ends.
+#   kubectl create -f kubernetes/trainjobs/food101-ddp2.yaml
+
+apiVersion: trainer.kubeflow.org/v1alpha1
+kind: TrainJob
+metadata:
+  generateName: food101-ddp2-
+  namespace: training
+  labels:
+    kueue.x-k8s.io/queue-name: training-queue
+spec:
+  runtimeRef:
+    apiGroup: trainer.kubeflow.org
+    kind: ClusterTrainingRuntime
+    name: torch-distributed-cpu
+  trainer:
+    numNodes: 2
+    numProcPerNode: 1
+    resourcesPerNode:
+      requests:
+        cpu: "2"
+        memory: 2Gi
+      limits:
+        cpu: "2"
+        memory: 2Gi
+    command:
+      - sh
+      - -c
+      - >-
+        python scripts/minio_sync.py download "$DATA_BUCKET" "$DATA_PREFIX" data/shards/food101
+        && exec torchrun -m src.training.train --config configs/k8s.yaml --run-name "$TRAINJOB_NAME"

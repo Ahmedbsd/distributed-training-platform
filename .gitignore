@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Generated artifacts (data/ outputs are tracked by DVC, which writes its own .gitignore files)
+data/restored/
+checkpoints/*
+!checkpoints/.gitkeep
+mlruns/*
+!mlruns/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.db
+optuna*.db
+/models/
+data/samples/
+*.pt2
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Kubernetes local
+kubeconfig*
+*.kubeconfig
+/ci-artifacts/

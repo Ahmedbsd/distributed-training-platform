@@ -1,0 +1,70 @@
+# CPU smoke-test config used by CI (scripts/ci_smoke.py). It trains ResNet-50 for a few steps on
+# a tiny synthetic dataset, with 2 DDP workers, random weights (no download) and 64px images, and
+# writes everything under ci-artifacts/. Not meant to learn anything: it checks that the pipeline
+# runs, saves checkpoints and produces a servable model.
+
+project:
+  name: distributed-training-platform
+  seed: 42
+
+paths:
+  data: ci-artifacts/data
+  checkpoints: ci-artifacts/checkpoints
+  reports: ci-artifacts/reports
+  mlruns: ci-artifacts/mlruns
+
+data:
+  dataset: synthetic
+  shards: ci-artifacts/data/shards
+
+model:
+  name: resnet50
+  num_classes: auto
+  pretrained: false
+  freeze_backbone: false
+
+training:
+  device: cpu
+  epochs: 2
+  batch_size: 4              # per worker
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  optimizer: sgd
+  input_size: 64
+  max_steps_per_epoch: null
+  log_every_steps: 1
+  seed: 42
+  num_workers: 0
+
+checkpoint:
+  dir: ci-artifacts/checkpoints
+  every_steps: 2
+  keep_last: 2
+  resume: true
+
+distributed:
+  backend: gloo
+  world_size: 2
+  master_addr: 127.0.0.1
+  master_port: 0
+  threads_per_worker: 1
+  timeout_seconds: 120
+  max_restarts: 0
+  memory_limit_gb: null
+
+fault_injection:
+  enabled: false
+  rank: 1
+  step: 2
+
+tracking:
+  enabled: true
+  tracking_uri: sqlite:///ci-artifacts/mlruns/mlflow.db
+  experiment_name: ci-smoke
+  artifact_store: local
+  local_artifact_dir: ci-artifacts/mlruns/artifacts
+  minio_bucket: mlflow
+  registered_model_name: null
+  log_model: true
+  log_checkpoint: false

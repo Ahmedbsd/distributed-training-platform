@@ -1,0 +1,222 @@
+{
+  "strategies": [
+    {
+      "experiment": "food101-random",
+      "algorithm": "random",
+      "trials": 10,
+      "succeeded": 5,
+      "early_stopped": 5,
+      "unsuccessful": 0,
+      "best_val_accuracy": 0.44,
+      "best_trial": "food101-random-nhqx44hv",
+      "best_params": {
+        "learning_rate": 0.000350447372614917,
+        "batch_size": 16,
+        "weight_decay": 0.001578387985389055,
+        "optimizer": "adamw"
+      },
+      "duration_minutes": 26.566666666666666,
+      "trial_minutes_total": 46.083333333333336,
+      "median_trial_minutes": 4.733333333333333,
+      "cpu_minutes": 55.66833333333334,
+      "cpu_minutes_complete": true,
+      "reserved_cpu_minutes": 92.16666666666666,
+      "target_val_accuracy": 0.7,
+      "minutes_to_target": null,
+      "trials_to_target": null,
+      "cpu_minutes_to_target": null,
+      "relative_target": 0.5377500000000001,
+      "minutes_to_relative_target": null,
+      "trials_to_relative_target": null,
+      "cpu_minutes_to_relative_target": null
+    },
+    {
+      "experiment": "food101-bayesian",
+      "algorithm": "bayesianoptimization",
+      "trials": 10,
+      "succeeded": 9,
+      "early_stopped": 1,
+      "unsuccessful": 0,
+      "best_val_accuracy": 0.5975,
+      "best_trial": "food101-bayesian-qk2twx6f",
+      "best_params": {
+        "learning_rate": 0.0008833222208260297,
+        "batch_size": 32,
+        "weight_decay": 0.00035564031888178714,
+        "optimizer": "adamw"
+      },
+      "duration_minutes": 42.63333333333333,
+      "trial_minutes_total": 72.96666666666667,
+      "median_trial_minutes": 7.541666666666667,
+      "cpu_minutes": 94.11666666666667,
+      "cpu_minutes_complete": true,
+      "reserved_cpu_minutes": 145.93333333333334,
+      "target_val_accuracy": 0.7,
+      "minutes_to_target": null,
+      "trials_to_target": null,
+      "cpu_minutes_to_target": null,
+      "relative_target": 0.5377500000000001,
+      "minutes_to_relative_target": 14.65,
+      "trials_to_relative_target": 4,
+      "cpu_minutes_to_relative_target": 36.295
+    },
+    {
+      "experiment": "food101-tpe",
+      "algorithm": "tpe",
+      "trials": 10,
+      "succeeded": 4,
+      "early_stopped": 6,
+      "unsuccessful": 0,
+      "best_val_accuracy": 0.325,
+      "best_trial": "food101-tpe-wb4b5jlz",
+      "best_params": {
+        "learning_rate": 0.007556103047610388,
+        "batch_size": 32,
+        "weight_decay": 1.8957846572342543e-05,
+        "optimizer": "sgd"
+      },
+      "duration_minutes": 22.916666666666668,
+      "trial_minutes_total": 39.86666666666667,
+      "median_trial_minutes": 2.7666666666666666,
+      "cpu_minutes": 44.88166666666667,
+      "cpu_minutes_complete": true,
+      "reserved_cpu_minutes": 79.73333333333335,
+      "target_val_accuracy": 0.7,
+      "minutes_to_target": null,
+      "trials_to_target": null,
+      "cpu_minutes_to_target": null,
+      "relative_target": 0.5377500000000001,
+      "minutes_to_relative_target": null,
+      "trials_to_relative_target": null,
+      "cpu_minutes_to_relative_target": null
+    }
+  ],
+  "curves": {
+    "random": [
+      [
+        5.266666666666667,
+        0.2925
+      ],
+      [
+        5.466666666666667,
+        0.325
+      ],
+      [
+        10.466666666666667,
+        0.36
+      ],
+      [
+        10.666666666666666,
+        0.36
+      ],
+      [
+        13.75,
+        0.36
+      ],
+      [
+        13.85,
+        0.36
+      ],
+      [
+        19.65,
+        0.36
+      ],
+      [
+        23.416666666666668,
+        0.44
+      ],
+      [
+        24.55,
+        0.44
+      ],
+      [
+        26.566666666666666,
+        0.44
+      ]
+    ],
+    "bayesianoptimization": [
+      [
+        6.133333333333334,
+        0.1375
+      ],
+      [
+        6.216666666666667,
+        0.1375
+      ],
+      [
+        14.45,
+        0.1525
+      ],
+      [
+        14.65,
+        0.5975
+      ],
+      [
+        20.033333333333335,
+        0.5975
+      ],
+      [
+        23.066666666666666,
+        0.5975
+      ],
+      [
+        29.183333333333334,
+        0.5975
+      ],
+      [
+        31.816666666666666,
+        0.5975
+      ],
+      [
+        41.13333333333333,
+        0.5975
+      ],
+      [
+        42.63333333333333,
+        0.5975
+      ]
+    ],
+    "tpe": [
+      [
+        6.483333333333333,
+        0.2925
+      ],
+      [
+        6.683333333333334,
+        0.325
+      ],
+      [
+        12.566666666666666,
+        0.325
+      ],
+      [
+        12.766666666666667,
+        0.325
+      ],
+      [
+        15.483333333333333,
+        0.325
+      ],
+      [
+        15.5,
+        0.325
+      ],
+      [
+        18.95,
+        0.325
+      ],
+      [
+        19.216666666666665,
+        0.325
+      ],
+      [
+        22.916666666666668,
+        0.325
+      ],
+      [
+        22.916666666666668,
+        0.325
+      ]
+    ]
+  }
+}

@@ -1,0 +1,916 @@
+{
+  "summary": {
+    "target": "fastapi",
+    "model_version": "food101-resnet50-hpo/1",
+    "images": 30,
+    "requests": 90,
+    "latency_ms_mean": 76.0,
+    "latency_ms_p50": 74.0,
+    "latency_ms_p95": 92.1,
+    "server_ms_mean": 74.0,
+    "accuracy": 0.633,
+    "correct": "19/30"
+  },
+  "predictions": [
+    {
+      "image": "data\\samples\\food101-test\\beef_carpaccio\\1254686.jpg",
+      "true_label": "beef_carpaccio",
+      "filename": "1254686.jpg",
+      "label": "caprese_salad",
+      "confidence": 0.6523,
+      "top_k": [
+        {
+          "label": "caprese_salad",
+          "confidence": 0.6523
+        },
+        {
+          "label": "beef_carpaccio",
+          "confidence": 0.1208
+        },
+        {
+          "label": "sashimi",
+          "confidence": 0.0393
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 74.9,
+      "latency_ms": 78.4,
+      "server_ms": 74.9,
+      "latencies": [
+        78.4,
+        82.6,
+        67.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\beef_carpaccio\\3156761.jpg",
+      "true_label": "beef_carpaccio",
+      "filename": "3156761.jpg",
+      "label": "caprese_salad",
+      "confidence": 0.3521,
+      "top_k": [
+        {
+          "label": "caprese_salad",
+          "confidence": 0.3521
+        },
+        {
+          "label": "sashimi",
+          "confidence": 0.161
+        },
+        {
+          "label": "strawberry_shortcake",
+          "confidence": 0.108
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 72.4,
+      "latency_ms": 75.7,
+      "server_ms": 72.4,
+      "latencies": [
+        75.7,
+        79.0,
+        90.4
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\beef_carpaccio\\921303.jpg",
+      "true_label": "beef_carpaccio",
+      "filename": "921303.jpg",
+      "label": "caprese_salad",
+      "confidence": 0.3252,
+      "top_k": [
+        {
+          "label": "caprese_salad",
+          "confidence": 0.3252
+        },
+        {
+          "label": "cheese_plate",
+          "confidence": 0.1611
+        },
+        {
+          "label": "beef_carpaccio",
+          "confidence": 0.1343
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 77.3,
+      "latency_ms": 82.4,
+      "server_ms": 77.3,
+      "latencies": [
+        82.4,
+        70.4,
+        98.7
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\caprese_salad\\1480176.jpg",
+      "true_label": "caprese_salad",
+      "filename": "1480176.jpg",
+      "label": "caprese_salad",
+      "confidence": 0.486,
+      "top_k": [
+        {
+          "label": "caprese_salad",
+          "confidence": 0.486
+        },
+        {
+          "label": "cheese_plate",
+          "confidence": 0.1175
+        },
+        {
+          "label": "beef_carpaccio",
+          "confidence": 0.1044
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 79.3,
+      "latency_ms": 84.3,
+      "server_ms": 79.3,
+      "latencies": [
+        84.3,
+        82.7,
+        74.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\caprese_salad\\2719211.jpg",
+      "true_label": "caprese_salad",
+      "filename": "2719211.jpg",
+      "label": "sashimi",
+      "confidence": 0.1996,
+      "top_k": [
+        {
+          "label": "sashimi",
+          "confidence": 0.1996
+        },
+        {
+          "label": "donuts",
+          "confidence": 0.1816
+        },
+        {
+          "label": "carrot_cake",
+          "confidence": 0.13
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 70.2,
+      "latency_ms": 73.9,
+      "server_ms": 70.2,
+      "latencies": [
+        73.9,
+        71.2,
+        75.1
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\caprese_salad\\851941.jpg",
+      "true_label": "caprese_salad",
+      "filename": "851941.jpg",
+      "label": "caprese_salad",
+      "confidence": 0.388,
+      "top_k": [
+        {
+          "label": "caprese_salad",
+          "confidence": 0.388
+        },
+        {
+          "label": "donuts",
+          "confidence": 0.1263
+        },
+        {
+          "label": "beef_carpaccio",
+          "confidence": 0.1149
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 65.7,
+      "latency_ms": 69.2,
+      "server_ms": 65.7,
+      "latencies": [
+        69.2,
+        67.9,
+        70.9
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\carrot_cake\\3200657.jpg",
+      "true_label": "carrot_cake",
+      "filename": "3200657.jpg",
+      "label": "donuts",
+      "confidence": 0.1797,
+      "top_k": [
+        {
+          "label": "donuts",
+          "confidence": 0.1797
+        },
+        {
+          "label": "sashimi",
+          "confidence": 0.1612
+        },
+        {
+          "label": "carrot_cake",
+          "confidence": 0.1485
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 78.1,
+      "latency_ms": 81.9,
+      "server_ms": 78.1,
+      "latencies": [
+        81.9,
+        80.2,
+        70.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\carrot_cake\\537530.jpg",
+      "true_label": "carrot_cake",
+      "filename": "537530.jpg",
+      "label": "carrot_cake",
+      "confidence": 0.3717,
+      "top_k": [
+        {
+          "label": "carrot_cake",
+          "confidence": 0.3717
+        },
+        {
+          "label": "croque_madame",
+          "confidence": 0.1121
+        },
+        {
+          "label": "caprese_salad",
+          "confidence": 0.1015
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 71.6,
+      "latency_ms": 75.4,
+      "server_ms": 71.6,
+      "latencies": [
+        75.4,
+        74.5,
+        65.5
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\carrot_cake\\727372.jpg",
+      "true_label": "carrot_cake",
+      "filename": "727372.jpg",
+      "label": "carrot_cake",
+      "confidence": 0.2428,
+      "top_k": [
+        {
+          "label": "carrot_cake",
+          "confidence": 0.2428
+        },
+        {
+          "label": "croque_madame",
+          "confidence": 0.1712
+        },
+        {
+          "label": "donuts",
+          "confidence": 0.118
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 73.0,
+      "latency_ms": 76.7,
+      "server_ms": 73.0,
+      "latencies": [
+        76.7,
+        73.0,
+        71.9
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\cheese_plate\\2857373.jpg",
+      "true_label": "cheese_plate",
+      "filename": "2857373.jpg",
+      "label": "cheese_plate",
+      "confidence": 0.5099,
+      "top_k": [
+        {
+          "label": "cheese_plate",
+          "confidence": 0.5099
+        },
+        {
+          "label": "caprese_salad",
+          "confidence": 0.0867
+        },
+        {
+          "label": "croque_madame",
+          "confidence": 0.0727
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 71.1,
+      "latency_ms": 74.6,
+      "server_ms": 71.1,
+      "latencies": [
+        74.6,
+        71.5,
+        77.1
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\cheese_plate\\3356313.jpg",
+      "true_label": "cheese_plate",
+      "filename": "3356313.jpg",
+      "label": "cheese_plate",
+      "confidence": 0.1602,
+      "top_k": [
+        {
+          "label": "cheese_plate",
+          "confidence": 0.1602
+        },
+        {
+          "label": "donuts",
+          "confidence": 0.1583
+        },
+        {
+          "label": "sashimi",
+          "confidence": 0.1348
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 88.0,
+      "latency_ms": 91.6,
+      "server_ms": 88.0,
+      "latencies": [
+        91.6,
+        94.6,
+        92.6
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\cheese_plate\\998531.jpg",
+      "true_label": "cheese_plate",
+      "filename": "998531.jpg",
+      "label": "cheese_plate",
+      "confidence": 0.7682,
+      "top_k": [
+        {
+          "label": "cheese_plate",
+          "confidence": 0.7682
+        },
+        {
+          "label": "escargots",
+          "confidence": 0.0547
+        },
+        {
+          "label": "caprese_salad",
+          "confidence": 0.039
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 103.9,
+      "latency_ms": 108.2,
+      "server_ms": 103.9,
+      "latencies": [
+        108.2,
+        88.6,
+        92.1
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\croque_madame\\1045978.jpg",
+      "true_label": "croque_madame",
+      "filename": "1045978.jpg",
+      "label": "donuts",
+      "confidence": 0.3502,
+      "top_k": [
+        {
+          "label": "donuts",
+          "confidence": 0.3502
+        },
+        {
+          "label": "sashimi",
+          "confidence": 0.1144
+        },
+        {
+          "label": "strawberry_shortcake",
+          "confidence": 0.1119
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 80.8,
+      "latency_ms": 85.3,
+      "server_ms": 80.8,
+      "latencies": [
+        85.3,
+        74.5,
+        74.9
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\croque_madame\\1786537.jpg",
+      "true_label": "croque_madame",
+      "filename": "1786537.jpg",
+      "label": "croque_madame",
+      "confidence": 0.3682,
+      "top_k": [
+        {
+          "label": "croque_madame",
+          "confidence": 0.3682
+        },
+        {
+          "label": "carrot_cake",
+          "confidence": 0.1074
+        },
+        {
+          "label": "strawberry_shortcake",
+          "confidence": 0.0944
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 72.0,
+      "latency_ms": 75.2,
+      "server_ms": 72.0,
+      "latencies": [
+        75.2,
+        75.4,
+        79.5
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\croque_madame\\540983.jpg",
+      "true_label": "croque_madame",
+      "filename": "540983.jpg",
+      "label": "caprese_salad",
+      "confidence": 0.1387,
+      "top_k": [
+        {
+          "label": "caprese_salad",
+          "confidence": 0.1387
+        },
+        {
+          "label": "croque_madame",
+          "confidence": 0.1386
+        },
+        {
+          "label": "strawberry_shortcake",
+          "confidence": 0.1347
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 73.7,
+      "latency_ms": 77.2,
+      "server_ms": 73.7,
+      "latencies": [
+        77.2,
+        69.7,
+        76.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\donuts\\2078213.jpg",
+      "true_label": "donuts",
+      "filename": "2078213.jpg",
+      "label": "donuts",
+      "confidence": 0.9965,
+      "top_k": [
+        {
+          "label": "donuts",
+          "confidence": 0.9965
+        },
+        {
+          "label": "escargots",
+          "confidence": 0.0022
+        },
+        {
+          "label": "caprese_salad",
+          "confidence": 0.0003
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 73.5,
+      "latency_ms": 76.8,
+      "server_ms": 73.5,
+      "latencies": [
+        76.8,
+        77.1,
+        73.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\donuts\\2157609.jpg",
+      "true_label": "donuts",
+      "filename": "2157609.jpg",
+      "label": "donuts",
+      "confidence": 0.1527,
+      "top_k": [
+        {
+          "label": "donuts",
+          "confidence": 0.1527
+        },
+        {
+          "label": "ramen",
+          "confidence": 0.1491
+        },
+        {
+          "label": "cheese_plate",
+          "confidence": 0.1374
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 68.5,
+      "latency_ms": 71.8,
+      "server_ms": 68.5,
+      "latencies": [
+        71.8,
+        73.9,
+        70.8
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\donuts\\2827163.jpg",
+      "true_label": "donuts",
+      "filename": "2827163.jpg",
+      "label": "donuts",
+      "confidence": 0.8591,
+      "top_k": [
+        {
+          "label": "donuts",
+          "confidence": 0.8591
+        },
+        {
+          "label": "escargots",
+          "confidence": 0.0728
+        },
+        {
+          "label": "sashimi",
+          "confidence": 0.0168
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 65.7,
+      "latency_ms": 69.0,
+      "server_ms": 65.7,
+      "latencies": [
+        69.0,
+        72.9,
+        71.4
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\escargots\\2548116.jpg",
+      "true_label": "escargots",
+      "filename": "2548116.jpg",
+      "label": "escargots",
+      "confidence": 0.6839,
+      "top_k": [
+        {
+          "label": "escargots",
+          "confidence": 0.6839
+        },
+        {
+          "label": "croque_madame",
+          "confidence": 0.1079
+        },
+        {
+          "label": "ramen",
+          "confidence": 0.0856
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 66.3,
+      "latency_ms": 69.6,
+      "server_ms": 66.3,
+      "latencies": [
+        69.6,
+        74.2,
+        74.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\escargots\\354612.jpg",
+      "true_label": "escargots",
+      "filename": "354612.jpg",
+      "label": "escargots",
+      "confidence": 0.9201,
+      "top_k": [
+        {
+          "label": "escargots",
+          "confidence": 0.9201
+        },
+        {
+          "label": "donuts",
+          "confidence": 0.0279
+        },
+        {
+          "label": "caprese_salad",
+          "confidence": 0.0131
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 72.5,
+      "latency_ms": 76.0,
+      "server_ms": 72.5,
+      "latencies": [
+        76.0,
+        74.6,
+        70.1
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\escargots\\3676585.jpg",
+      "true_label": "escargots",
+      "filename": "3676585.jpg",
+      "label": "escargots",
+      "confidence": 0.286,
+      "top_k": [
+        {
+          "label": "escargots",
+          "confidence": 0.286
+        },
+        {
+          "label": "cheese_plate",
+          "confidence": 0.1509
+        },
+        {
+          "label": "donuts",
+          "confidence": 0.1214
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 69.4,
+      "latency_ms": 72.8,
+      "server_ms": 69.4,
+      "latencies": [
+        72.8,
+        67.9,
+        77.9
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\ramen\\204137.jpg",
+      "true_label": "ramen",
+      "filename": "204137.jpg",
+      "label": "ramen",
+      "confidence": 0.5148,
+      "top_k": [
+        {
+          "label": "ramen",
+          "confidence": 0.5148
+        },
+        {
+          "label": "escargots",
+          "confidence": 0.1157
+        },
+        {
+          "label": "donuts",
+          "confidence": 0.1048
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 70.6,
+      "latency_ms": 73.9,
+      "server_ms": 70.6,
+      "latencies": [
+        73.9,
+        66.6,
+        68.2
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\ramen\\3536198.jpg",
+      "true_label": "ramen",
+      "filename": "3536198.jpg",
+      "label": "ramen",
+      "confidence": 0.3616,
+      "top_k": [
+        {
+          "label": "ramen",
+          "confidence": 0.3616
+        },
+        {
+          "label": "croque_madame",
+          "confidence": 0.2386
+        },
+        {
+          "label": "escargots",
+          "confidence": 0.0885
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 73.3,
+      "latency_ms": 76.6,
+      "server_ms": 73.3,
+      "latencies": [
+        76.6,
+        73.3,
+        76.8
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\ramen\\3545.jpg",
+      "true_label": "ramen",
+      "filename": "3545.jpg",
+      "label": "ramen",
+      "confidence": 0.5732,
+      "top_k": [
+        {
+          "label": "ramen",
+          "confidence": 0.5732
+        },
+        {
+          "label": "escargots",
+          "confidence": 0.1179
+        },
+        {
+          "label": "croque_madame",
+          "confidence": 0.0869
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 64.2,
+      "latency_ms": 67.7,
+      "server_ms": 64.2,
+      "latencies": [
+        67.7,
+        72.7,
+        73.7
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\sashimi\\2879931.jpg",
+      "true_label": "sashimi",
+      "filename": "2879931.jpg",
+      "label": "caprese_salad",
+      "confidence": 0.5677,
+      "top_k": [
+        {
+          "label": "caprese_salad",
+          "confidence": 0.5677
+        },
+        {
+          "label": "sashimi",
+          "confidence": 0.1839
+        },
+        {
+          "label": "beef_carpaccio",
+          "confidence": 0.0758
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 70.0,
+      "latency_ms": 73.8,
+      "server_ms": 70.0,
+      "latencies": [
+        73.8,
+        72.4,
+        74.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\sashimi\\3643177.jpg",
+      "true_label": "sashimi",
+      "filename": "3643177.jpg",
+      "label": "sashimi",
+      "confidence": 0.3078,
+      "top_k": [
+        {
+          "label": "sashimi",
+          "confidence": 0.3078
+        },
+        {
+          "label": "beef_carpaccio",
+          "confidence": 0.1686
+        },
+        {
+          "label": "cheese_plate",
+          "confidence": 0.1436
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 71.1,
+      "latency_ms": 74.2,
+      "server_ms": 71.1,
+      "latencies": [
+        74.2,
+        73.9,
+        70.4
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\sashimi\\988502.jpg",
+      "true_label": "sashimi",
+      "filename": "988502.jpg",
+      "label": "sashimi",
+      "confidence": 0.268,
+      "top_k": [
+        {
+          "label": "sashimi",
+          "confidence": 0.268
+        },
+        {
+          "label": "beef_carpaccio",
+          "confidence": 0.153
+        },
+        {
+          "label": "cheese_plate",
+          "confidence": 0.127
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 67.9,
+      "latency_ms": 71.0,
+      "server_ms": 67.9,
+      "latencies": [
+        71.0,
+        73.0,
+        70.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\strawberry_shortcake\\463187.jpg",
+      "true_label": "strawberry_shortcake",
+      "filename": "463187.jpg",
+      "label": "caprese_salad",
+      "confidence": 0.6435,
+      "top_k": [
+        {
+          "label": "caprese_salad",
+          "confidence": 0.6435
+        },
+        {
+          "label": "strawberry_shortcake",
+          "confidence": 0.1222
+        },
+        {
+          "label": "croque_madame",
+          "confidence": 0.0747
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 70.8,
+      "latency_ms": 73.9,
+      "server_ms": 70.8,
+      "latencies": [
+        73.9,
+        80.9,
+        70.9
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\strawberry_shortcake\\684487.jpg",
+      "true_label": "strawberry_shortcake",
+      "filename": "684487.jpg",
+      "label": "sashimi",
+      "confidence": 0.2675,
+      "top_k": [
+        {
+          "label": "sashimi",
+          "confidence": 0.2675
+        },
+        {
+          "label": "strawberry_shortcake",
+          "confidence": 0.1299
+        },
+        {
+          "label": "donuts",
+          "confidence": 0.0992
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 88.2,
+      "latency_ms": 91.4,
+      "server_ms": 88.2,
+      "latencies": [
+        91.4,
+        77.2,
+        70.0
+      ]
+    },
+    {
+      "image": "data\\samples\\food101-test\\strawberry_shortcake\\953437.jpg",
+      "true_label": "strawberry_shortcake",
+      "filename": "953437.jpg",
+      "label": "donuts",
+      "confidence": 0.2504,
+      "top_k": [
+        {
+          "label": "donuts",
+          "confidence": 0.2504
+        },
+        {
+          "label": "sashimi",
+          "confidence": 0.1236
+        },
+        {
+          "label": "strawberry_shortcake",
+          "confidence": 0.1168
+        }
+      ],
+      "model_version": "food101-resnet50-hpo/1",
+      "inference_ms": 76.8,
+      "latency_ms": 80.2,
+      "server_ms": 76.8,
+      "latencies": [
+        80.2,
+        69.4,
+        72.8
+      ]
+    }
+  ]
+}

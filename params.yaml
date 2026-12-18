@@ -1,0 +1,26 @@
+seed: 42
+
+dataset:
+  name: food101
+  hf_repo: ethz/food101
+  hf_revision: 83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9
+  hf_split: train
+  num_classes: 10
+  classes: []
+  images_per_class: 200
+
+preprocess:
+  image_size: 224
+  val_split: 0.2
+  jpeg_quality: 95
+  normalization: dataset
+
+shard:
+  shard_size: 200
+
+paths:
+  index: data/index/food101.json
+  raw: data/raw/food101
+  processed: data/processed/food101
+  shards: data/shards/food101
+  stats: reports/dataset_stats.json

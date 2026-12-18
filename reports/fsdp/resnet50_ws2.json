@@ -1,0 +1,57 @@
+{
+  "mode": "resnet50",
+  "world_size": 2,
+  "support": {
+    "torch": "2.15.0+cpu",
+    "gloo": true,
+    "fsdp2_fully_shard": true,
+    "fsdp1_class": true,
+    "distributed_checkpoint": true,
+    "supported": true
+  },
+  "status": "completed",
+  "error": null,
+  "seconds": 30.13,
+  "resources": {
+    "samples": 29,
+    "peak_rss_gb": 1.501,
+    "peak_worker_rss_gb": 0.753,
+    "avg_rss_gb": 1.114,
+    "avg_cpu_percent_of_machine": 64.9,
+    "peak_cpu_percent_of_machine": 88.1,
+    "min_system_available_gb": 1.96,
+    "memory_limit_exceeded": false
+  },
+  "ranks": [
+    {
+      "steps": 6,
+      "losses_rank0": [
+        2.3161,
+        2.2868,
+        2.381,
+        2.3888,
+        2.0964,
+        2.3262
+      ],
+      "mean_step_seconds": 3.546,
+      "throughput_img_s": 4.51,
+      "local_param_bytes": 47057044,
+      "full_param_bytes": 94114088
+    },
+    {
+      "steps": 6,
+      "losses_rank0": [
+        2.2374,
+        2.3138,
+        2.2877,
+        2.1388,
+        2.1546,
+        2.2448
+      ],
+      "mean_step_seconds": 3.548,
+      "throughput_img_s": 4.51,
+      "local_param_bytes": 47057044,
+      "full_param_bytes": 94114088
+    }
+  ]
+}

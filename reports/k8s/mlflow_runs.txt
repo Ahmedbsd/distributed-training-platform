@@ -1,0 +1,26 @@
+﻿experiment artifact location: s3://mlflow/distributed-training-platform-k8s
+
+run food101-sdk-ddp2 (83362955) status=KILLED started=11:50:51 tags.k8s=/app/src/training/train.py
+  metrics: {}
+  world_size param: None | tags: {'strategy': 'ddp', 'data_version': 'dca6f832db5c96160ae3df4a862281a9.dir'}
+  val_accuracy per epoch: []
+  train_loss_step points: 0
+  artifacts: []
+
+run food101-sdk-ddp2 (07ee9a0a) status=FINISHED started=11:51:31 tags.k8s=/app/src/training/train.py
+  metrics: {'best_val_accuracy': 0.5825, 'val_accuracy': 0.5825, 'val_loss': 1.583, 'train_loss': 1.6852, 'throughput_img_s_mean': 7.455, 'training_duration_s': 107.67}
+  world_size param: None | tags: {'strategy': 'ddp', 'data_version': 'dca6f832db5c96160ae3df4a862281a9.dir'}
+  val_accuracy per epoch: [0.507, 0.583]
+  train_loss_step points: 10
+  artifacts: ['config', 'reports']
+
+run food101-ddp2-p76bq (98a21ae9) status=FINISHED started=11:54:32 tags.k8s=/app/src/training/train.py
+  metrics: {'best_val_accuracy': 0.655, 'val_accuracy': 0.655, 'val_loss': 1.5526, 'train_loss': 1.6773, 'throughput_img_s_mean': 8.07, 'training_duration_s': 99.26}
+  world_size param: None | tags: {'strategy': 'ddp', 'data_version': 'dca6f832db5c96160ae3df4a862281a9.dir'}
+  val_accuracy per epoch: [0.477, 0.655]
+  train_loss_step points: 10
+  artifacts: ['config', 'reports']
+
+model food101-resnet50-k8s v2 run=98a21ae9 status=READY source=models:/m-29deb3b1f9ae4c68a378868a0d37e5ef
+
+model food101-resnet50-k8s v1 run=07ee9a0a status=READY source=models:/m-9122f8a09f7245b89501c14b196f7926

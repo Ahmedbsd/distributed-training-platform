@@ -1,0 +1,113 @@
+# Katib Experiment: Tree-structured Parzen Estimator (hyperopt) over ResNet-50 hyperparameters on the Food-101 subset.
+# The three experiments in this folder differ only in spec.algorithm (see tests/test_hpo.py).
+# Each trial is a one-pod CPU TrainJob on the torch-distributed-cpu runtime, admitted by Kueue.
+
+apiVersion: kubeflow.org/v1beta1
+kind: Experiment
+metadata:
+  name: food101-tpe
+  namespace: training
+  labels:
+    app.kubernetes.io/part-of: food101-hpo
+spec:
+  objective:
+    type: maximize
+    objectiveMetricName: val_accuracy
+    additionalMetricNames:
+      - val_loss
+      - cpu_seconds
+  algorithm:
+    algorithmName: tpe
+    algorithmSettings:
+      - name: random_state
+        value: "42"
+  earlyStopping:
+    algorithmName: medianstop
+    algorithmSettings:
+      - name: min_trials_required
+        value: "3"
+      - name: start_step
+        value: "1"
+  maxTrialCount: 10
+  parallelTrialCount: 2
+  maxFailedTrialCount: 3
+  metricsCollectorSpec:
+    collector:
+      kind: StdOut
+  parameters:
+    - name: learning_rate
+      parameterType: double
+      feasibleSpace:
+        min: "0.0001"
+        max: "0.05"
+        distribution: logUniform
+    - name: batch_size
+      parameterType: discrete
+      feasibleSpace:
+        list: ["8", "16", "32"]
+    - name: weight_decay
+      parameterType: double
+      feasibleSpace:
+        min: "0.000001"
+        max: "0.01"
+        distribution: logUniform
+    - name: optimizer
+      parameterType: categorical
+      feasibleSpace:
+        list: ["sgd", "adamw"]
+  trialTemplate:
+    retain: true
+    primaryContainerName: node
+    trialParameters:
+      - name: trialName
+        reference: ${trialSpec.Name}
+      - name: learningRate
+        reference: learning_rate
+      - name: batchSize
+        reference: batch_size
+      - name: weightDecay
+        reference: weight_decay
+      - name: optimizer
+        reference: optimizer
+    trialSpec:
+      apiVersion: trainer.kubeflow.org/v1alpha1
+      kind: TrainJob
+      metadata:
+        labels:
+          kueue.x-k8s.io/queue-name: training-queue
+      spec:
+        runtimeRef:
+          apiGroup: trainer.kubeflow.org
+          kind: ClusterTrainingRuntime
+          name: torch-distributed-cpu
+        trainer:
+          numNodes: 1
+          numProcPerNode: 1
+          resourcesPerNode:
+            requests:
+              cpu: "2"
+              memory: 2Gi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          # One shell command without exec: Katib appends its output redirection and
+          # completion markers to it, and early stopping terminates the shell's only child.
+          # The EXIT trap keeps an early-stopped trial's shell alive for 70 s (sleeping, no CPU):
+          # Katib v0.19.0's collector exits with the shell, and it needs up to 60 s after the
+          # stop to save the metrics and mark the trial EarlyStopped. The trainer logs
+          # "Training stopped by SIGTERM" into Katib's metrics file when it is stopped.
+          command:
+            - sh
+            - -c
+            - >-
+              trap 'grep -q "Training stopped by SIGTERM" /var/log/katib/metrics.log 2>/dev/null && sleep 70' EXIT;
+              python scripts/minio_sync.py download "$DATA_BUCKET" "$DATA_PREFIX" data/shards/food101 &&
+              torchrun -m src.training.train --config configs/hpo.yaml
+              --run-name ${trialParameters.trialName}
+              --set training.learning_rate=${trialParameters.learningRate}
+              training.batch_size=${trialParameters.batchSize}
+              training.weight_decay=${trialParameters.weightDecay}
+              training.optimizer=${trialParameters.optimizer}
+              tracking.tags.katib_experiment=food101-tpe
+              tracking.tags.katib_trial=${trialParameters.trialName}
+              tracking.tags.search_algorithm=tpe

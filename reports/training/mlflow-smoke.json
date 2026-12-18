@@ -1,0 +1,122 @@
+{
+  "run_name": "mlflow-smoke",
+  "started": "2026-12-16T10:16:45",
+  "succeeded": true,
+  "total_seconds": 73.71,
+  "attempts": [
+    {
+      "attempt": 0,
+      "port": 60106,
+      "status": "completed",
+      "seconds": 73.71,
+      "resources": {
+        "samples": 72,
+        "peak_rss_gb": 1.693,
+        "peak_worker_rss_gb": 1.065,
+        "avg_rss_gb": 1.019,
+        "avg_cpu_percent_of_machine": 20.5,
+        "peak_cpu_percent_of_machine": 51.4,
+        "min_system_available_gb": 0.07,
+        "memory_limit_exceeded": false
+      },
+      "error": null
+    }
+  ],
+  "metrics": {
+    "status": "completed",
+    "attempt": 0,
+    "world_size": 2,
+    "threads_per_worker": 2,
+    "steps_per_epoch": 3,
+    "global_step": 3,
+    "total_params": 23528522,
+    "trainable_params": 23528522,
+    "resumed_from": null,
+    "sync_checks": [
+      {
+        "at": "first step",
+        "global_step": 1,
+        "max_divergence": 0.0
+      },
+      {
+        "at": "end of training",
+        "global_step": 3,
+        "max_divergence": 0.0
+      }
+    ],
+    "best_val_accuracy": 0.1,
+    "wall_seconds_this_attempt": 25.44,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 4.337989886601766,
+        "train_accuracy": 0.08333333333333333,
+        "train_samples": 24,
+        "train_seconds": 10.02,
+        "throughput_img_s": 2.39,
+        "val_loss": 83.27198101043702,
+        "val_accuracy": 0.1,
+        "val_samples": 400
+      }
+    ],
+    "mlflow_run_id": "40b7bba6cb33454885dd0e0354708342",
+    "mlflow_experiment": "distributed-training-platform"
+  },
+  "config": {
+    "run_name": "mlflow-smoke",
+    "shards_dir": "data/shards/food101",
+    "reports_dir": "reports/training",
+    "model": {
+      "name": "resnet50",
+      "num_classes": "auto",
+      "pretrained": false,
+      "freeze_backbone": false
+    },
+    "training": {
+      "device": "cpu",
+      "epochs": 1,
+      "batch_size": 4,
+      "learning_rate": 0.01,
+      "momentum": 0.9,
+      "weight_decay": 0.0001,
+      "optimizer": "sgd",
+      "input_size": 64,
+      "max_steps_per_epoch": 3,
+      "log_every_steps": 1,
+      "seed": 42,
+      "num_workers": 0
+    },
+    "checkpoint": {
+      "dir": "checkpoints",
+      "every_steps": 2,
+      "keep_last": 3,
+      "resume": true
+    },
+    "distributed": {
+      "backend": "gloo",
+      "world_size": 2,
+      "master_addr": "127.0.0.1",
+      "master_port": 0,
+      "threads_per_worker": "auto",
+      "timeout_seconds": 120,
+      "max_restarts": 0,
+      "memory_limit_gb": null
+    },
+    "fault_injection": {
+      "enabled": false,
+      "rank": 1,
+      "step": 10
+    },
+    "tracking": {
+      "enabled": true,
+      "tracking_uri": "sqlite:///C:/Users/PC/AppData/Local/Temp/claude/s/171956495389/scratchpad/mlsmoke/mlflow.db",
+      "experiment_name": "distributed-training-platform",
+      "artifact_store": "local",
+      "local_artifact_dir": "C:/Users/PC/AppData/Local/Temp/claude/s/171956495389/scratchpad/mlsmoke/artifacts",
+      "minio_bucket": "mlflow",
+      "registered_model_name": "food101-resnet50",
+      "log_model": true,
+      "log_checkpoint": true
+    }
+  }
+}

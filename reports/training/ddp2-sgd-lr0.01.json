@@ -1,0 +1,133 @@
+{
+  "run_name": "ddp2-sgd-lr0.01",
+  "started": "2026-12-16T10:45:24",
+  "succeeded": true,
+  "total_seconds": 206.22,
+  "attempts": [
+    {
+      "attempt": 0,
+      "port": 61233,
+      "status": "completed",
+      "seconds": 206.22,
+      "resources": {
+        "samples": 203,
+        "peak_rss_gb": 1.988,
+        "peak_worker_rss_gb": 1.043,
+        "avg_rss_gb": 1.594,
+        "avg_cpu_percent_of_machine": 35.9,
+        "peak_cpu_percent_of_machine": 53.5,
+        "min_system_available_gb": 0.01,
+        "memory_limit_exceeded": false
+      },
+      "error": null
+    }
+  ],
+  "metrics": {
+    "status": "completed",
+    "attempt": 0,
+    "world_size": 2,
+    "threads_per_worker": 2,
+    "steps_per_epoch": 25,
+    "global_step": 50,
+    "total_params": 23528522,
+    "trainable_params": 23528522,
+    "resumed_from": null,
+    "sync_checks": [
+      {
+        "at": "first step",
+        "global_step": 1,
+        "max_divergence": 0.0
+      },
+      {
+        "at": "end of training",
+        "global_step": 50,
+        "max_divergence": 0.0
+      }
+    ],
+    "best_val_accuracy": 0.635,
+    "wall_seconds_this_attempt": 171.76,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 2.166688525676727,
+        "train_accuracy": 0.235,
+        "train_samples": 400,
+        "train_seconds": 84.66,
+        "throughput_img_s": 4.72,
+        "val_loss": 1.899055950641632,
+        "val_accuracy": 0.46,
+        "val_samples": 400
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.6680654716491699,
+        "train_accuracy": 0.56,
+        "train_samples": 400,
+        "train_seconds": 55.43,
+        "throughput_img_s": 7.22,
+        "val_loss": 1.5538389086723328,
+        "val_accuracy": 0.635,
+        "val_samples": 400
+      }
+    ],
+    "mlflow_run_id": "b9fbbea0c3e7459e8e868b3f75bf2f4c",
+    "mlflow_experiment": "distributed-training-platform"
+  },
+  "config": {
+    "run_name": "ddp2-sgd-lr0.01",
+    "shards_dir": "data/shards/food101",
+    "reports_dir": "reports/training",
+    "model": {
+      "name": "resnet50",
+      "num_classes": "auto",
+      "pretrained": true,
+      "freeze_backbone": false
+    },
+    "training": {
+      "device": "cpu",
+      "epochs": 2,
+      "batch_size": 8,
+      "learning_rate": 0.01,
+      "momentum": 0.9,
+      "weight_decay": 0.0001,
+      "optimizer": "sgd",
+      "input_size": 128,
+      "max_steps_per_epoch": 25,
+      "log_every_steps": 25,
+      "seed": 42,
+      "num_workers": 0
+    },
+    "checkpoint": {
+      "dir": "checkpoints",
+      "every_steps": 10,
+      "keep_last": 3,
+      "resume": true
+    },
+    "distributed": {
+      "backend": "gloo",
+      "world_size": 2,
+      "master_addr": "127.0.0.1",
+      "master_port": 0,
+      "threads_per_worker": "auto",
+      "timeout_seconds": 120,
+      "max_restarts": 0,
+      "memory_limit_gb": null
+    },
+    "fault_injection": {
+      "enabled": false,
+      "rank": 1,
+      "step": 10
+    },
+    "tracking": {
+      "enabled": true,
+      "tracking_uri": "sqlite:///mlruns/mlflow.db",
+      "experiment_name": "distributed-training-platform",
+      "artifact_store": "local",
+      "local_artifact_dir": "mlruns/artifacts",
+      "minio_bucket": "mlflow",
+      "registered_model_name": "food101-resnet50",
+      "log_model": true,
+      "log_checkpoint": true
+    }
+  }
+}

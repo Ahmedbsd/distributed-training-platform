@@ -1,0 +1,24 @@
+[project]
+name = "distributed-training-platform"
+version = "0.1.0"
+description = "Distributed training and hyperparameter optimization platform on Kubernetes (CPU-first)."
+requires-python = ">=3.10,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["mlruns", "checkpoints", "data", "reports", "ci-artifacts", "models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/run_experiments.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+# Explicit, so import sorting does not depend on which git-ignored folders (e.g. models/) exist.
+known-first-party = ["src"]

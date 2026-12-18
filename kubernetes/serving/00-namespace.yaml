@@ -1,0 +1,6 @@
+# Namespace for model serving. It has no Kueue queue: serving pods are long-running and are not
+# admitted through the training quota.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: serving

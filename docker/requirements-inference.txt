@@ -1,0 +1,6 @@
+# Runtime dependencies of the inference image (torch comes from the CPU index, see the Dockerfile).
+# The KServe SDK version matches the KServe control plane installed by scripts/k8s_setup.ps1.
+kserve==0.21.0
+numpy>=1.26
+pillow>=12.3
+pyyaml>=6.0
