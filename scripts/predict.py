@@ -214,7 +214,14 @@ def load_test(client: Client, images: list[Path], seconds: float, concurrency: i
 
 
 def kubectl(*args: str, stdin: str | None = None) -> str:
-    result = subprocess.run(["kubectl", *args], input=stdin, capture_output=True, text=True)
+    result = subprocess.run(
+        ["kubectl", *args],
+        input=stdin,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",  # pod logs are UTF-8; the Windows default codepage cannot decode them
+        errors="replace",
+    )
     if result.returncode != 0:
         raise SystemExit(result.stderr.strip())
     return result.stdout
@@ -227,7 +234,17 @@ def in_cluster_load_test(images: list[Path], seconds: float, concurrency: int, k
     for path in images:  # one image per class keeps the ConfigMap far below its 1 MiB limit
         sample.setdefault(path.parent.name, path)
     files = [f"--from-file={label}{path.suffix}={path}" for label, path in sample.items()]
-    kubectl("delete", "job,configmap", name, "-n", namespace, "--ignore-not-found", "--wait=true")
+    # foreground: the previous run's pod must be gone, or the readiness wait below matches it
+    kubectl(
+        "delete",
+        "job,configmap",
+        name,
+        "-n",
+        namespace,
+        "--ignore-not-found",
+        "--wait=true",
+        "--cascade=foreground",
+    )
     kubectl("create", "configmap", name, "-n", namespace, *files)
     job = {
         "apiVersion": "batch/v1",
@@ -264,13 +281,14 @@ def in_cluster_load_test(images: list[Path], seconds: float, concurrency: int, k
         },
     }
     kubectl("apply", "-f", "-", stdin=json.dumps(job))
+    uid = kubectl("get", "job", name, "-n", namespace, "-o", "jsonpath={.metadata.uid}").strip()
     try:
         kubectl(
             "wait",
             "--for=condition=Ready",
             "pod",
             "-l",
-            f"job-name={name}",
+            f"batch.kubernetes.io/controller-uid={uid}",  # only this run's pod, not a leftover
             "-n",
             namespace,
             "--timeout=120s",

@@ -1,0 +1,414 @@
+{
+  "note": "Each row says where it comes from: measured during Phase 9, or re-analysed from the Phase 6 Katib trials. Missing components are not performed.",
+  "rows": [
+    {
+      "component": "Kueue",
+      "metric": "Job A: submit to admission",
+      "value": 0.0,
+      "unit": "s",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "Kueue",
+      "metric": "Job B: queue wait while A held the quota",
+      "value": 159.3,
+      "unit": "s",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "Kueue",
+      "metric": "Job B admitted after A finished",
+      "value": 1.0,
+      "unit": "s",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "Resource quota",
+      "metric": "Oversized job (6 CPU > 4 CPU quota) admitted",
+      "value": "no",
+      "unit": "",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "Resource quota",
+      "metric": "Oversized job pods created",
+      "value": 0,
+      "unit": "pods",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "Resource quota",
+      "metric": "Peak CPU reserved in the 4-CPU ClusterQueue",
+      "value": 4.0,
+      "unit": "CPU",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "Resource quota",
+      "metric": "Most workloads admitted at once",
+      "value": 1,
+      "unit": "jobs",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "TrainJob",
+      "metric": "Admission to containers running",
+      "value": 1.0,
+      "unit": "s",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "TrainJob",
+      "metric": "Containers running (data sync + 2 epochs x 25 steps + MLflow upload)",
+      "value": 155.0,
+      "unit": "s",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "TrainJob",
+      "metric": "Job A: submit to finished",
+      "value": 158.7,
+      "unit": "s",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "TrainJob",
+      "metric": "Throughput in pods (2 pods x 2 CPU, batch 8 per rank)",
+      "value": 8.6,
+      "unit": "img/s",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "TrainJob",
+      "metric": "Same per-rank setup run locally (scale-2w)",
+      "value": 9.16,
+      "unit": "img/s",
+      "source": "measured 2026-12-27"
+    },
+    {
+      "component": "KServe",
+      "metric": "Cold start 1: pod deleted to new pod Ready",
+      "value": 58.1,
+      "unit": "s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "Cold start 1: storage initializer (model download from MinIO)",
+      "value": 36.0,
+      "unit": "s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "Cold start 1: server start to Ready (model load + warm-up)",
+      "value": 21.0,
+      "unit": "s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "Cold start 2: pod deleted to new pod Ready",
+      "value": 25.2,
+      "unit": "s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "Cold start 2: storage initializer (model download from MinIO)",
+      "value": 12.0,
+      "unit": "s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "Cold start 2: server start to Ready (model load + warm-up)",
+      "value": 10.0,
+      "unit": "s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "1 client: throughput",
+      "value": 12.87,
+      "unit": "req/s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "1 client: latency p50",
+      "value": 74.8,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "1 client: latency p95",
+      "value": 93.3,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "1 client: errors",
+      "value": 0,
+      "unit": "requests",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "2 clients: throughput",
+      "value": 13.61,
+      "unit": "req/s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "2 clients: latency p50",
+      "value": 141.9,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "2 clients: latency p95",
+      "value": 178.6,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "2 clients: errors",
+      "value": 0,
+      "unit": "requests",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "4 clients: throughput",
+      "value": 13.03,
+      "unit": "req/s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "4 clients: latency p50",
+      "value": 292.4,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "4 clients: latency p95",
+      "value": 398.4,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "4 clients: errors",
+      "value": 0,
+      "unit": "requests",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "8 clients: throughput",
+      "value": 13.74,
+      "unit": "req/s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "8 clients: latency p50",
+      "value": 565.2,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "8 clients: latency p95",
+      "value": 675.2,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "KServe",
+      "metric": "8 clients: errors",
+      "value": 0,
+      "unit": "requests",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "SQLite file store: log_metric latency p50 / p95",
+      "value": "15.97 / 26.41",
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "SQLite file store: log_metrics (50 values) p50",
+      "value": 39.54,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "SQLite file store: search_runs p50",
+      "value": 12.78,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "SQLite file store: upload 90.1 MB artifact",
+      "value": 465.3,
+      "unit": "MB/s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "SQLite file store: download 90.1 MB artifact",
+      "value": 722.1,
+      "unit": "MB/s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "tracking server: log_metric latency p50 / p95",
+      "value": "39.0 / 64.4",
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "tracking server: log_metrics (50 values) p50",
+      "value": 61.23,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "tracking server: search_runs p50",
+      "value": 73.95,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "tracking server: upload 90.1 MB artifact",
+      "value": 558.6,
+      "unit": "MB/s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "tracking server: download 90.1 MB artifact",
+      "value": 433.2,
+      "unit": "MB/s",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "Registry: resolve alias hpo-best (p50)",
+      "value": 30.91,
+      "unit": "ms",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "MLflow",
+      "metric": "Phase 9 training runs recorded (finished)",
+      "value": "8 (8)",
+      "unit": "runs",
+      "source": "measured 2026-12-31"
+    },
+    {
+      "component": "Katib",
+      "metric": "bayesianoptimization: parallel slot utilisation",
+      "value": 86.6,
+      "unit": "%",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "bayesianoptimization: mean gap before a queued trial starts",
+      "value": 71.6,
+      "unit": "s",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "bayesianoptimization: experiment span (laptop sleep excluded)",
+      "value": "42.1 (36.1 excluded)",
+      "unit": "min",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "bayesianoptimization: early-stopped trials (mean minutes vs completed)",
+      "value": "1 (4.45 vs 7.61)",
+      "unit": "",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "random: parallel slot utilisation",
+      "value": 88.3,
+      "unit": "%",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "random: mean gap before a queued trial starts",
+      "value": 26.8,
+      "unit": "s",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "random: experiment span (laptop sleep excluded)",
+      "value": "26.1 (0.0 excluded)",
+      "unit": "min",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "random: early-stopped trials (mean minutes vs completed)",
+      "value": "5 (3.56 vs 5.65)",
+      "unit": "",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "tpe: parallel slot utilisation",
+      "value": 88.8,
+      "unit": "%",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "tpe: mean gap before a queued trial starts",
+      "value": 32.6,
+      "unit": "s",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "tpe: experiment span (laptop sleep excluded)",
+      "value": "22.4 (0.0 excluded)",
+      "unit": "min",
+      "source": "Phase 6 trials (2026-12-17)"
+    },
+    {
+      "component": "Katib",
+      "metric": "tpe: early-stopped trials (mean minutes vs completed)",
+      "value": "6 (2.64 vs 6.01)",
+      "unit": "",
+      "source": "Phase 6 trials (2026-12-17)"
+    }
+  ],
+  "charts": [
+    "kserve_latency.png"
+  ]
+}

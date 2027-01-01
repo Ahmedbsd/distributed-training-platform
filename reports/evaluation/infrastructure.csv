@@ -1,0 +1,59 @@
+component,metric,value,unit,source
+Kueue,Job A: submit to admission,0.0,s,measured 2026-12-27
+Kueue,Job B: queue wait while A held the quota,159.3,s,measured 2026-12-27
+Kueue,Job B admitted after A finished,1.0,s,measured 2026-12-27
+Resource quota,Oversized job (6 CPU > 4 CPU quota) admitted,no,,measured 2026-12-27
+Resource quota,Oversized job pods created,0,pods,measured 2026-12-27
+Resource quota,Peak CPU reserved in the 4-CPU ClusterQueue,4.0,CPU,measured 2026-12-27
+Resource quota,Most workloads admitted at once,1,jobs,measured 2026-12-27
+TrainJob,Admission to containers running,1.0,s,measured 2026-12-27
+TrainJob,Containers running (data sync + 2 epochs x 25 steps + MLflow upload),155.0,s,measured 2026-12-27
+TrainJob,Job A: submit to finished,158.7,s,measured 2026-12-27
+TrainJob,"Throughput in pods (2 pods x 2 CPU, batch 8 per rank)",8.6,img/s,measured 2026-12-27
+TrainJob,Same per-rank setup run locally (scale-2w),9.16,img/s,measured 2026-12-27
+KServe,Cold start 1: pod deleted to new pod Ready,58.1,s,measured 2026-12-31
+KServe,Cold start 1: storage initializer (model download from MinIO),36.0,s,measured 2026-12-31
+KServe,Cold start 1: server start to Ready (model load + warm-up),21.0,s,measured 2026-12-31
+KServe,Cold start 2: pod deleted to new pod Ready,25.2,s,measured 2026-12-31
+KServe,Cold start 2: storage initializer (model download from MinIO),12.0,s,measured 2026-12-31
+KServe,Cold start 2: server start to Ready (model load + warm-up),10.0,s,measured 2026-12-31
+KServe,1 client: throughput,12.87,req/s,measured 2026-12-31
+KServe,1 client: latency p50,74.8,ms,measured 2026-12-31
+KServe,1 client: latency p95,93.3,ms,measured 2026-12-31
+KServe,1 client: errors,0,requests,measured 2026-12-31
+KServe,2 clients: throughput,13.61,req/s,measured 2026-12-31
+KServe,2 clients: latency p50,141.9,ms,measured 2026-12-31
+KServe,2 clients: latency p95,178.6,ms,measured 2026-12-31
+KServe,2 clients: errors,0,requests,measured 2026-12-31
+KServe,4 clients: throughput,13.03,req/s,measured 2026-12-31
+KServe,4 clients: latency p50,292.4,ms,measured 2026-12-31
+KServe,4 clients: latency p95,398.4,ms,measured 2026-12-31
+KServe,4 clients: errors,0,requests,measured 2026-12-31
+KServe,8 clients: throughput,13.74,req/s,measured 2026-12-31
+KServe,8 clients: latency p50,565.2,ms,measured 2026-12-31
+KServe,8 clients: latency p95,675.2,ms,measured 2026-12-31
+KServe,8 clients: errors,0,requests,measured 2026-12-31
+MLflow,SQLite file store: log_metric latency p50 / p95,15.97 / 26.41,ms,measured 2026-12-31
+MLflow,SQLite file store: log_metrics (50 values) p50,39.54,ms,measured 2026-12-31
+MLflow,SQLite file store: search_runs p50,12.78,ms,measured 2026-12-31
+MLflow,SQLite file store: upload 90.1 MB artifact,465.3,MB/s,measured 2026-12-31
+MLflow,SQLite file store: download 90.1 MB artifact,722.1,MB/s,measured 2026-12-31
+MLflow,tracking server: log_metric latency p50 / p95,39.0 / 64.4,ms,measured 2026-12-31
+MLflow,tracking server: log_metrics (50 values) p50,61.23,ms,measured 2026-12-31
+MLflow,tracking server: search_runs p50,73.95,ms,measured 2026-12-31
+MLflow,tracking server: upload 90.1 MB artifact,558.6,MB/s,measured 2026-12-31
+MLflow,tracking server: download 90.1 MB artifact,433.2,MB/s,measured 2026-12-31
+MLflow,Registry: resolve alias hpo-best (p50),30.91,ms,measured 2026-12-31
+MLflow,Phase 9 training runs recorded (finished),8 (8),runs,measured 2026-12-31
+Katib,bayesianoptimization: parallel slot utilisation,86.6,%,Phase 6 trials (2026-12-17)
+Katib,bayesianoptimization: mean gap before a queued trial starts,71.6,s,Phase 6 trials (2026-12-17)
+Katib,bayesianoptimization: experiment span (laptop sleep excluded),42.1 (36.1 excluded),min,Phase 6 trials (2026-12-17)
+Katib,bayesianoptimization: early-stopped trials (mean minutes vs completed),1 (4.45 vs 7.61),,Phase 6 trials (2026-12-17)
+Katib,random: parallel slot utilisation,88.3,%,Phase 6 trials (2026-12-17)
+Katib,random: mean gap before a queued trial starts,26.8,s,Phase 6 trials (2026-12-17)
+Katib,random: experiment span (laptop sleep excluded),26.1 (0.0 excluded),min,Phase 6 trials (2026-12-17)
+Katib,random: early-stopped trials (mean minutes vs completed),5 (3.56 vs 5.65),,Phase 6 trials (2026-12-17)
+Katib,tpe: parallel slot utilisation,88.8,%,Phase 6 trials (2026-12-17)
+Katib,tpe: mean gap before a queued trial starts,32.6,s,Phase 6 trials (2026-12-17)
+Katib,tpe: experiment span (laptop sleep excluded),22.4 (0.0 excluded),min,Phase 6 trials (2026-12-17)
+Katib,tpe: early-stopped trials (mean minutes vs completed),6 (2.64 vs 6.01),,Phase 6 trials (2026-12-17)

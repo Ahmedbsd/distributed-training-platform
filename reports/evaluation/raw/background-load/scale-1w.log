@@ -1,0 +1,33 @@
+15:11:58 [launcher] Attempt 0: starting 1 worker(s) on 127.0.0.1:51658
+15:12:13 [rank 0] MLflow run scale-1w (97fb1d200a1a4ef4b9561a451623b660) in experiment 'phase9-evaluation'
+15:12:13 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 1, 4 threads/worker, 100 steps/epoch x 16 per worker
+15:12:15 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+15:12:59 [rank 0] epoch 1 step 25/100 loss 1.7332 lr 0.00983 8.8 img/s per worker
+15:13:45 [rank 0] epoch 1 step 50/100 loss 0.9247 lr 0.00933 8.7 img/s per worker
+15:13:46 [rank 0] Saved checkpoint step_00000050.pt
+15:14:46 [rank 0] epoch 1 step 75/100 loss 0.8028 lr 0.00854 8.6 img/s per worker
+15:15:33 [rank 0] epoch 1 step 100/100 loss 0.6860 lr 0.00750 8.6 img/s per worker
+15:15:34 [rank 0] Saved checkpoint step_00000100.pt
+15:15:47 [rank 0] epoch 1 done: train loss 1.3106 acc 0.562 | val loss 0.8684 acc 0.767 | 187.0s, 8.6 img/s
+2026-12-26T15:15:47.435413Z epoch=1 val_accuracy=0.7675 val_loss=0.8684 train_loss=1.3106 cpu_seconds=842.1
+15:15:48 [rank 0] Saved checkpoint step_00000100.pt
+15:16:31 [rank 0] epoch 2 step 25/100 loss 0.1531 lr 0.00629 9.1 img/s per worker
+15:17:18 [rank 0] epoch 2 step 50/100 loss 0.2641 lr 0.00500 8.9 img/s per worker
+15:17:18 [rank 0] Saved checkpoint step_00000150.pt
+15:18:16 [rank 0] epoch 2 step 75/100 loss 0.2757 lr 0.00371 8.9 img/s per worker
+15:19:03 [rank 0] epoch 2 step 100/100 loss 0.3166 lr 0.00250 8.9 img/s per worker
+15:19:03 [rank 0] Saved checkpoint step_00000200.pt
+15:19:17 [rank 0] epoch 2 done: train loss 0.4791 acc 0.860 | val loss 0.5882 acc 0.802 | 181.2s, 8.8 img/s
+2026-12-26T15:19:17.043008Z epoch=2 val_accuracy=0.8025 val_loss=0.5882 train_loss=0.4791 cpu_seconds=1657.3
+15:19:17 [rank 0] Saved checkpoint step_00000200.pt
+15:20:01 [rank 0] epoch 3 step 25/100 loss 0.1114 lr 0.00146 9.2 img/s per worker
+15:20:44 [rank 0] epoch 3 step 50/100 loss 0.0180 lr 0.00067 9.3 img/s per worker
+15:20:44 [rank 0] Saved checkpoint step_00000250.pt
+15:21:30 [rank 0] epoch 3 step 75/100 loss 0.1188 lr 0.00017 9.8 img/s per worker
+15:22:31 [rank 0] epoch 3 step 100/100 loss 0.1365 lr 0.00000 8.7 img/s per worker
+15:22:31 [rank 0] Saved checkpoint step_00000300.pt
+15:22:50 [rank 0] epoch 3 done: train loss 0.2141 acc 0.939 | val loss 0.5886 acc 0.807 | 183.5s, 8.7 img/s
+2026-12-26T15:22:50.118260Z epoch=3 val_accuracy=0.8075 val_loss=0.5886 train_loss=0.2141 cpu_seconds=2428.8
+15:22:50 [rank 0] Saved checkpoint step_00000300.pt
+15:22:50 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+15:22:55 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\scale-1w.json

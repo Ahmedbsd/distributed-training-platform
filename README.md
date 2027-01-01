@@ -11,6 +11,8 @@ optimization. It runs locally on Windows and scales out to a local Kubernetes cl
 - **Orchestration**: Minikube (Docker driver) + Kubeflow Trainer v2 + Kueue
 - **CI**: GitHub Actions on CPU runners: lint, unit tests, a distributed training and inference
   smoke test, and both Docker images built and tested
+- **Evaluation**: scalability, fault-tolerance, HPO and infrastructure benchmarks with CSV
+  results, charts and a bottleneck analysis ([reports/evaluation/](reports/evaluation/))
 
 No GPU and no paid cloud services are required.
 
@@ -77,6 +79,7 @@ distributed-training-platform/
 │   ├── optimization/   Katib result collection, strategy summaries and charts
 │   ├── deployment/     Inference: preprocessing, classifier, KServe predictor, FastAPI app
 │   ├── k8s/            TrainJob submission (Kubeflow SDK) and Kueue status helpers
+│   ├── evaluation/     Phase 9 metrics (speedup, recovery timeline), result tables, charts
 │   └── pipelines/      Pipeline stage entry points (data_pipeline.py)
 ├── kubernetes/         Namespace, Kueue queues, storage config, CPU training runtime
 │   ├── trainjobs/      Example TrainJobs (fits the quota / exceeds it)
@@ -650,6 +653,9 @@ Results are in `reports/serving/kserve_load_test.json` and `autoscaling_hpa.log`
 
 The run sent 2,832 requests with 0 errors: 1,977 to the first pod and 855 to the second.
 Latency was 263 ms at p50 and 412 ms at p95 with 4 requests in flight.
+The JSON summary's 14.52 req/s divides by 195 s, but the load ran for 180 s, because the load
+generator stopped its clock at the next 15 s progress tick. The real average is about
+15.7 req/s. The bug was found and fixed in Phase 9.
 
 Autoscaling limits on this setup:
 
@@ -669,6 +675,40 @@ so it is skipped in the venv and runs in the inference image:
 ```powershell
 docker run --rm -v "${PWD}\tests\test_kserve_model.py:/app/tests/test_kserve_model.py:ro" --entrypoint sh dtp-inference:0.1.0 -c "pip install -q --user pytest && python -m pytest -q -p no:cacheprovider /app/tests"
 ```
+
+## Evaluation (Phase 9)
+
+Four experiments measure the platform on the laptop: CPU only, 4 physical cores, no GPU. All
+numbers come from real runs. The analysis is in
+[reports/evaluation/README.md](reports/evaluation/README.md), and the generated tables and charts
+are in [reports/evaluation/results.md](reports/evaluation/results.md).
+
+| Experiment | How | Main result |
+|---|---|---|
+| 1. Training scalability | 1 / 2 / 4 DDP workers, same global batch (16) and 300 steps | 10.26 / 9.16 / 8.75 img/s: speedup 0.89 and 0.85, efficiency 45 % and 21 %, because all workers share the same 4 cores. Final accuracy 0.808 / 0.775 / 0.760 |
+| 2. Fault tolerance | Rank 1 killed at step 160 and at step 199, automatic restart from the last checkpoint | Recovery took 28 s and 101 s (9 s restart, then recomputation of the lost steps). Final weights identical to the uninterrupted run |
+| 3. HPO strategies | Phase 6 Katib runs, re-analysed, not re-run | Bayesian 0.598 (94 CPU-min), random 0.440 (56), TPE 0.325 (45). No strategy reached 0.70 |
+| 4. Infrastructure | Kueue, quotas, TrainJob, MLflow, Katib, KServe | Admission within 1 s. A job that does not fit waits 159 s for the quota. A 6-CPU job is never admitted. TrainJob at 94 % of local speed. KServe about 13.5 req/s per pod, cold start 25-58 s |
+
+Main bottlenecks: the 4 shared cores, memory (minikube's 5.5 GiB cannot hold training and serving
+at the same time), BatchNorm on small per-worker batches, and validation (9-13 % of wall time).
+
+```powershell
+python scripts\benchmark.py scaling          # Experiment 1 (idle machine, about 30 min)
+python scripts\benchmark.py fault            # Experiment 2 (about 23 min)
+python scripts\infra_eval.py katib           # Experiment 3 analysis
+python scripts\infra_eval.py kueue           # Experiment 4 (cluster running; see reports/evaluation/README.md)
+python scripts\infra_eval.py kserve
+python scripts\infra_eval.py mlflow
+python scripts\infra_eval.py collect
+python scripts\evaluation_report.py          # CSV files, charts and results.md
+```
+
+Each run writes its report, training log and a machine snapshot (CPU, free RAM, CPU load before
+the run) to `reports/evaluation/raw/`. Benchmark runs are logged to the MLflow experiment
+`phase9-evaluation`, without registering models. `benchmark.py` keeps the laptop awake while it
+runs. `tests/test_evaluation.py` covers the speedup, time-to-target and recovery-timeline
+calculations and the Kueue timing parser.
 
 ## Continuous integration (GitHub Actions)
 

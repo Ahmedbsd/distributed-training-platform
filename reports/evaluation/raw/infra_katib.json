@@ -1,0 +1,44 @@
+{
+  "source": "reports/hpo/trials.csv (Phase 6, 2026-12-17)",
+  "strategies": {
+    "bayesianoptimization": {
+      "trials": 10,
+      "span_minutes": 42.1,
+      "excluded_pause_minutes": 36.1,
+      "slot_utilisation_percent": 86.6,
+      "mean_slot_gap_s": 71.6,
+      "max_slot_gap_s": 130.0,
+      "early_stopped": 1,
+      "mean_minutes_early_stopped": 4.45,
+      "mean_minutes_succeeded": 7.61,
+      "cpu_minutes_used": 94.1,
+      "cpu_minutes_reserved": 145.9
+    },
+    "random": {
+      "trials": 10,
+      "span_minutes": 26.1,
+      "excluded_pause_minutes": 0.0,
+      "slot_utilisation_percent": 88.3,
+      "mean_slot_gap_s": 26.8,
+      "max_slot_gap_s": 67.0,
+      "early_stopped": 5,
+      "mean_minutes_early_stopped": 3.56,
+      "mean_minutes_succeeded": 5.65,
+      "cpu_minutes_used": 55.7,
+      "cpu_minutes_reserved": 92.2
+    },
+    "tpe": {
+      "trials": 10,
+      "span_minutes": 22.4,
+      "excluded_pause_minutes": 0.0,
+      "slot_utilisation_percent": 88.8,
+      "mean_slot_gap_s": 32.6,
+      "max_slot_gap_s": 75.0,
+      "early_stopped": 6,
+      "mean_minutes_early_stopped": 2.64,
+      "mean_minutes_succeeded": 6.01,
+      "cpu_minutes_used": 44.9,
+      "cpu_minutes_reserved": 79.7
+    }
+  }
+}

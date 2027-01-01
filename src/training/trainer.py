@@ -178,6 +178,12 @@ class Trainer:
         self.resumed_from: dict | None = None
         self.tracker = MLflowTracker(cfg.tracking, active=ctx.is_main)
         self.mlflow_run_id: str | None = None
+        # Timing of this attempt: validation passes and checkpoint saves are tracked apart, so
+        # training time excludes evaluation and the cost of checkpointing can be reported.
+        self.fit_start = time.perf_counter()
+        self.evaluations: list[dict] = []
+        self.eval_seconds = 0.0
+        self.checkpoint_seconds: list[float] = []
 
     def augment_generator(self) -> torch.Generator:
         """Seeded by rank and step, so a resumed run repeats exactly the same augmentations."""
@@ -235,6 +241,7 @@ class Trainer:
         )
 
     def checkpoint(self) -> None:
+        started = time.perf_counter()
         if self.ctx.is_main:
             state = {
                 "model": unwrap(self.model).state_dict(),
@@ -254,6 +261,26 @@ class Trainer:
             path = save_checkpoint(state, self.run_dir, self.cfg.checkpoint.keep_last)
             log.info("Saved checkpoint %s", path.name)
         barrier(self.ctx)
+        self.checkpoint_seconds.append(time.perf_counter() - started)
+
+    def validate(self) -> dict:
+        """Run a validation pass and record when it happened, in wall and training time."""
+        started = time.perf_counter()
+        wall = started - self.fit_start
+        record = {
+            "global_step": self.global_step,
+            "epoch": round(self.global_step / self.steps_per_epoch, 3),
+            "wall_seconds": round(wall, 2),
+            "train_seconds": round(wall - self.eval_seconds, 2),
+        }
+        metrics = evaluate(
+            unwrap(self.model), self.val_loader, self.ctx, self.cfg.training.input_size
+        )
+        self.eval_seconds += time.perf_counter() - started
+        self.evaluations.append(
+            {**record, "val_accuracy": metrics["val_accuracy"], "val_loss": metrics["val_loss"]}
+        )
+        return metrics
 
     def check_sync(self, label: str) -> None:
         divergence = max_divergence(self.ctx, param_checksum(unwrap(self.model)))
@@ -341,6 +368,17 @@ class Trainer:
                 and self.global_step % self.cfg.checkpoint.every_steps == 0
             ):
                 self.checkpoint()
+            if (
+                t.eval_every_steps
+                and self.global_step % t.eval_every_steps == 0
+                and self.step_in_epoch < self.steps_per_epoch
+            ):
+                paused = time.perf_counter()
+                self.validate()
+                self.model.train()
+                if self.cfg.model.freeze_backbone:
+                    set_frozen_batchnorm_eval(self.model)
+                start += time.perf_counter() - paused
 
         elapsed = time.perf_counter() - start
         loss_sum, correct, seen, elapsed_sum = all_reduce_sum(
@@ -386,6 +424,9 @@ class Trainer:
             "best_val_accuracy": self.best_accuracy,
             "wall_seconds_this_attempt": round(wall_seconds, 2),
             "history": self.history,
+            "evaluations": self.evaluations,
+            "eval_seconds": round(self.eval_seconds, 2),
+            "checkpoint_seconds": [round(s, 3) for s in self.checkpoint_seconds],
             "mlflow_run_id": self.mlflow_run_id,
             "mlflow_experiment": self.cfg.tracking.experiment_name
             if self.cfg.tracking.enabled
@@ -395,7 +436,7 @@ class Trainer:
         (self.run_dir / METRICS_NAME).write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
     def fit(self) -> None:
-        wall = time.perf_counter()
+        wall = self.fit_start = time.perf_counter()
         self.resume()
         self.start_tracking()
         log.info(
@@ -412,9 +453,7 @@ class Trainer:
         )
         while self.epoch < self.cfg.training.epochs:
             train_metrics = self.train_epoch()
-            val_metrics = evaluate(
-                unwrap(self.model), self.val_loader, self.ctx, self.cfg.training.input_size
-            )
+            val_metrics = self.validate()
             record = {"epoch": self.epoch + 1, **train_metrics, **val_metrics}
             self.history.append(record)
             log.info(

@@ -1,0 +1,591 @@
+{
+  "recorded": "2026-12-27T05:32:38.289266+00:00",
+  "jobs": {
+    "phase9-job-a": {
+      "submitted": "2026-12-27T05:27:17.316487+00:00",
+      "admitted": "2026-12-27T05:27:17+00:00",
+      "finished": "2026-12-27T05:29:56+00:00",
+      "queue_wait_s": 0.0,
+      "admission_to_containers_s": 1.0,
+      "containers_run_s": 155.0,
+      "submit_to_finish_s": 158.7,
+      "pods": [
+        {
+          "pod": "phase9-job-a-node-0-0-vjdc7",
+          "created": "2026-12-27T05:27:17Z",
+          "scheduled": "2026-12-27T05:27:17Z",
+          "started": "2026-12-27T05:27:18Z",
+          "finished": "2026-12-27T05:29:53Z",
+          "exit_code": 0
+        },
+        {
+          "pod": "phase9-job-a-node-0-1-psnjq",
+          "created": "2026-12-27T05:27:17Z",
+          "scheduled": "2026-12-27T05:27:17Z",
+          "started": "2026-12-27T05:27:18Z",
+          "finished": "2026-12-27T05:29:53Z",
+          "exit_code": 0
+        }
+      ],
+      "admitted_ever": true,
+      "message": "Quota reserved in ClusterQueue training-cluster-queue",
+      "quota_reserved": "2026-12-27T05:27:17+00:00",
+      "log": {
+        "pod": "phase9-job-a-node-0-0-vjdc7",
+        "epoch_lines": [
+          "05:28:40 [rank 0] epoch 1 done: train loss 2.1667 acc 0.215 | val loss 1.8746 acc 0.477 | 47.2s, 8.5 img/s",
+          "05:29:39 [rank 0] epoch 2 done: train loss 1.6773 acc 0.535 | val loss 1.5526 acc 0.655 | 45.8s, 8.7 img/s"
+        ],
+        "throughput_img_s": [
+          8.5,
+          8.7
+        ],
+        "model_ready_at": "05:27:39"
+      }
+    },
+    "phase9-job-b": {
+      "submitted": "2026-12-27T05:27:17.704887+00:00",
+      "admitted": "2026-12-27T05:29:57+00:00",
+      "finished": "2026-12-27T05:32:34+00:00",
+      "queue_wait_s": 159.3,
+      "admission_to_containers_s": 1.0,
+      "containers_run_s": 154.0,
+      "submit_to_finish_s": 316.3,
+      "pods": [
+        {
+          "pod": "phase9-job-b-node-0-0-278gw",
+          "created": "2026-12-27T05:29:57Z",
+          "scheduled": "2026-12-27T05:29:57Z",
+          "started": "2026-12-27T05:29:58Z",
+          "finished": "2026-12-27T05:32:32Z",
+          "exit_code": 0
+        },
+        {
+          "pod": "phase9-job-b-node-0-1-2nvfr",
+          "created": "2026-12-27T05:29:57Z",
+          "scheduled": "2026-12-27T05:29:57Z",
+          "started": "2026-12-27T05:29:58Z",
+          "finished": "2026-12-27T05:32:32Z",
+          "exit_code": 0
+        }
+      ],
+      "admitted_ever": true,
+      "message": "Quota reserved in ClusterQueue training-cluster-queue",
+      "quota_reserved": "2026-12-27T05:29:57+00:00",
+      "log": {
+        "pod": "phase9-job-b-node-0-0-278gw",
+        "epoch_lines": [
+          "05:31:21 [rank 0] epoch 1 done: train loss 2.1667 acc 0.215 | val loss 1.8746 acc 0.477 | 48.5s, 8.2 img/s",
+          "05:32:18 [rank 0] epoch 2 done: train loss 1.6773 acc 0.535 | val loss 1.5526 acc 0.655 | 44.5s, 9.0 img/s"
+        ],
+        "throughput_img_s": [
+          8.2,
+          9.0
+        ],
+        "model_ready_at": "05:30:19"
+      }
+    },
+    "phase9-oversized": {
+      "submitted": "2026-12-27T05:27:18.065440+00:00",
+      "admitted": null,
+      "finished": null,
+      "queue_wait_s": null,
+      "admission_to_containers_s": null,
+      "containers_run_s": null,
+      "submit_to_finish_s": null,
+      "pods": [],
+      "admitted_ever": false,
+      "message": "couldn't assign flavors to pod set node: insufficient quota for cpu in flavor default-flavor, previously considered podsets requests (0) + current podset request (6) > maximum capacity (4)",
+      "quota_reserved": null,
+      "log": {}
+    }
+  },
+  "queue": [
+    {
+      "time": "2026-12-27T05:27:18.293699+00:00",
+      "cpu_reserved": "0",
+      "pending": 0,
+      "admitted": 0
+    },
+    {
+      "time": "2026-12-27T05:27:22.150535+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:26.344033+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:30.168187+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:33.855217+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:37.538852+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:41.398506+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:45.383504+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:49.412858+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:53.418519+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:27:57.471424+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:01.449560+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:05.424262+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:09.445541+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:13.427842+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:17.476862+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:21.529914+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:25.516487+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:29.616032+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:33.792088+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:37.842560+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:41.849743+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:45.892507+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:49.887645+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:53.917686+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:28:57.932663+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:01.965177+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:06.001115+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:10.015081+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:13.949915+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:18.023017+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:22.080211+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:26.063310+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:29.799398+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:33.823400+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:37.816322+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:41.803231+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:45.478661+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:49.260061+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:53.663189+00:00",
+      "cpu_reserved": "4",
+      "pending": 2,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:29:57.543872+00:00",
+      "cpu_reserved": "0",
+      "pending": 2,
+      "admitted": 0
+    },
+    {
+      "time": "2026-12-27T05:30:01.491907+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:05.726795+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:09.783640+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:13.439580+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:17.170611+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:20.985411+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:25.014784+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:29.043791+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:33.059706+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:37.095628+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:41.227143+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:45.144832+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:49.172745+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:53.161739+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:30:57.179923+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:01.245481+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:05.154744+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:09.161294+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:13.187338+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:17.243257+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:21.340780+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:25.097236+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:29.077766+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:33.034258+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:37.063260+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:41.011971+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:44.914022+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:48.865773+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:52.886638+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:31:56.887427+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:00.819730+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:04.811418+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:08.755601+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:12.743721+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:16.733486+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:20.711713+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:24.500935+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:28.358988+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:32.540560+00:00",
+      "cpu_reserved": "4",
+      "pending": 1,
+      "admitted": 1
+    },
+    {
+      "time": "2026-12-27T05:32:36.204367+00:00",
+      "cpu_reserved": "0",
+      "pending": 1,
+      "admitted": 0
+    }
+  ]
+}

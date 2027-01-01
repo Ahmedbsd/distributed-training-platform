@@ -1,0 +1,209 @@
+{
+  "run_name": "scale-2w",
+  "started": "2026-12-26T15:23:08",
+  "succeeded": true,
+  "total_seconds": 825.68,
+  "attempts": [
+    {
+      "attempt": 0,
+      "port": 60719,
+      "status": "completed",
+      "seconds": 825.68,
+      "resources": {
+        "samples": 817,
+        "peak_rss_gb": 2.118,
+        "peak_worker_rss_gb": 1.089,
+        "avg_rss_gb": 1.526,
+        "avg_cpu_percent_of_machine": 41.4,
+        "peak_cpu_percent_of_machine": 50.5,
+        "min_system_available_gb": 3.67,
+        "memory_limit_exceeded": false
+      },
+      "error": null
+    }
+  ],
+  "metrics": {
+    "status": "completed",
+    "attempt": 0,
+    "world_size": 2,
+    "threads_per_worker": 2,
+    "steps_per_epoch": 100,
+    "global_step": 300,
+    "total_params": 23528522,
+    "trainable_params": 23528522,
+    "resumed_from": null,
+    "sync_checks": [
+      {
+        "at": "first step",
+        "global_step": 1,
+        "max_divergence": 0.0
+      },
+      {
+        "at": "end of training",
+        "global_step": 300,
+        "max_divergence": 0.0
+      }
+    ],
+    "best_val_accuracy": 0.775,
+    "wall_seconds_this_attempt": 811.7,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.4773643681406974,
+        "train_accuracy": 0.498125,
+        "train_samples": 1600,
+        "train_seconds": 236.51,
+        "throughput_img_s": 6.77,
+        "val_loss": 1.034441002011299,
+        "val_accuracy": 0.67,
+        "val_samples": 400
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6726958636566996,
+        "train_accuracy": 0.785,
+        "train_samples": 1600,
+        "train_seconds": 248.55,
+        "throughput_img_s": 6.44,
+        "val_loss": 0.6912295636534691,
+        "val_accuracy": 0.7725,
+        "val_samples": 400
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.39601882321760057,
+        "train_accuracy": 0.876875,
+        "train_samples": 1600,
+        "train_seconds": 236.81,
+        "throughput_img_s": 6.76,
+        "val_loss": 0.6717774753272533,
+        "val_accuracy": 0.775,
+        "val_samples": 400
+      }
+    ],
+    "evaluations": [
+      {
+        "global_step": 50,
+        "epoch": 0.5,
+        "wall_seconds": 121.58,
+        "train_seconds": 121.58,
+        "val_accuracy": 0.4375,
+        "val_loss": 1.568350875377655
+      },
+      {
+        "global_step": 100,
+        "epoch": 1.0,
+        "wall_seconds": 250.91,
+        "train_seconds": 237.48,
+        "val_accuracy": 0.67,
+        "val_loss": 1.034441002011299
+      },
+      {
+        "global_step": 150,
+        "epoch": 1.5,
+        "wall_seconds": 394.42,
+        "train_seconds": 366.99,
+        "val_accuracy": 0.7425,
+        "val_loss": 0.7742306399345398
+      },
+      {
+        "global_step": 200,
+        "epoch": 2.0,
+        "wall_seconds": 529.5,
+        "train_seconds": 486.85,
+        "val_accuracy": 0.7725,
+        "val_loss": 0.6912295636534691
+      },
+      {
+        "global_step": 250,
+        "epoch": 2.5,
+        "wall_seconds": 662.15,
+        "train_seconds": 604.49,
+        "val_accuracy": 0.78,
+        "val_loss": 0.6423394358158112
+      },
+      {
+        "global_step": 300,
+        "epoch": 3.0,
+        "wall_seconds": 796.38,
+        "train_seconds": 724.28,
+        "val_accuracy": 0.775,
+        "val_loss": 0.6717774753272533
+      }
+    ],
+    "eval_seconds": 86.62,
+    "checkpoint_seconds": [
+      0.418,
+      0.472,
+      0.626,
+      0.412,
+      0.524,
+      0.431,
+      0.465,
+      0.486,
+      0.486
+    ],
+    "mlflow_run_id": "76bf99d227a04d4f84a5090cca48ff10",
+    "mlflow_experiment": "phase9-evaluation"
+  },
+  "config": {
+    "run_name": "scale-2w",
+    "shards_dir": "data/shards/food101",
+    "reports_dir": "reports/evaluation/raw",
+    "model": {
+      "name": "resnet50",
+      "num_classes": "auto",
+      "pretrained": true,
+      "freeze_backbone": false
+    },
+    "training": {
+      "device": "cpu",
+      "epochs": 3,
+      "batch_size": 8,
+      "learning_rate": 0.01,
+      "momentum": 0.9,
+      "weight_decay": 0.0001,
+      "optimizer": "sgd",
+      "input_size": 128,
+      "max_steps_per_epoch": null,
+      "max_samples_per_epoch": null,
+      "log_every_steps": 25,
+      "eval_every_steps": 50,
+      "seed": 42,
+      "num_workers": 0
+    },
+    "checkpoint": {
+      "dir": "checkpoints",
+      "every_steps": 50,
+      "keep_last": 3,
+      "resume": true
+    },
+    "distributed": {
+      "backend": "gloo",
+      "world_size": 2,
+      "master_addr": "127.0.0.1",
+      "master_port": 0,
+      "threads_per_worker": "auto",
+      "timeout_seconds": 120,
+      "max_restarts": 0,
+      "memory_limit_gb": null
+    },
+    "fault_injection": {
+      "enabled": false,
+      "rank": 1,
+      "step": 10
+    },
+    "tracking": {
+      "enabled": true,
+      "tracking_uri": "sqlite:///mlruns/mlflow.db",
+      "experiment_name": "phase9-evaluation",
+      "artifact_store": "local",
+      "local_artifact_dir": "mlruns/artifacts",
+      "minio_bucket": "mlflow",
+      "registered_model_name": null,
+      "log_model": false,
+      "log_checkpoint": false,
+      "tags": {}
+    }
+  }
+}

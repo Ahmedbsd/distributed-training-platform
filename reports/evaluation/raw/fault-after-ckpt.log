@@ -1,0 +1,344 @@
+04:25:17 [launcher] Attempt 0: starting 2 worker(s) on 127.0.0.1:59359
+[W1227 04:25:25.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [crs.rvslabs.io]:59359 (system error: 10049 - L�adresse demand�e n�est pas valide dans son contexte.).
+[W1227 04:25:25.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [crs.rvslabs.io]:59359 (system error: 10049 - L�adresse demand�e n�est pas valide dans son contexte.).
+04:25:28 [rank 0] MLflow run fault-after-ckpt (2b50ba5973c44cc192e2778c58fb342a) in experiment 'phase9-evaluation'
+04:25:28 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 100 steps/epoch x 8 per worker
+04:25:30 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+04:25:30 [rank 0] epoch 1 step 1/100 loss 2.3106 lr 0.01000 3.6 img/s per worker
+04:25:31 [rank 0] epoch 1 step 2/100 loss 2.3238 lr 0.01000 4.2 img/s per worker
+04:25:33 [rank 0] epoch 1 step 3/100 loss 2.3323 lr 0.01000 4.4 img/s per worker
+04:25:35 [rank 0] epoch 1 step 4/100 loss 2.2514 lr 0.01000 4.6 img/s per worker
+04:25:36 [rank 0] epoch 1 step 5/100 loss 2.2200 lr 0.00999 4.6 img/s per worker
+04:25:38 [rank 0] epoch 1 step 6/100 loss 2.2158 lr 0.00999 4.6 img/s per worker
+04:25:40 [rank 0] epoch 1 step 7/100 loss 2.3350 lr 0.00999 4.6 img/s per worker
+04:25:41 [rank 0] epoch 1 step 8/100 loss 2.3520 lr 0.00998 4.7 img/s per worker
+04:25:43 [rank 0] epoch 1 step 9/100 loss 2.1939 lr 0.00998 4.7 img/s per worker
+04:25:45 [rank 0] epoch 1 step 10/100 loss 2.2984 lr 0.00997 4.7 img/s per worker
+04:25:46 [rank 0] epoch 1 step 11/100 loss 2.1322 lr 0.00997 4.7 img/s per worker
+04:25:48 [rank 0] epoch 1 step 12/100 loss 2.1099 lr 0.00996 4.6 img/s per worker
+04:25:50 [rank 0] epoch 1 step 13/100 loss 2.3728 lr 0.00995 4.7 img/s per worker
+04:25:52 [rank 0] epoch 1 step 14/100 loss 2.0582 lr 0.00995 4.7 img/s per worker
+04:25:54 [rank 0] epoch 1 step 15/100 loss 2.1586 lr 0.00994 4.6 img/s per worker
+04:25:55 [rank 0] epoch 1 step 16/100 loss 2.1728 lr 0.00993 4.6 img/s per worker
+04:25:57 [rank 0] epoch 1 step 17/100 loss 2.0971 lr 0.00992 4.6 img/s per worker
+04:25:59 [rank 0] epoch 1 step 18/100 loss 1.9460 lr 0.00991 4.6 img/s per worker
+04:26:00 [rank 0] epoch 1 step 19/100 loss 2.4355 lr 0.00990 4.6 img/s per worker
+04:26:02 [rank 0] epoch 1 step 20/100 loss 1.8514 lr 0.00989 4.7 img/s per worker
+04:26:04 [rank 0] epoch 1 step 21/100 loss 2.2350 lr 0.00988 4.6 img/s per worker
+04:26:06 [rank 0] epoch 1 step 22/100 loss 1.9410 lr 0.00987 4.6 img/s per worker
+04:26:07 [rank 0] epoch 1 step 23/100 loss 2.0332 lr 0.00986 4.6 img/s per worker
+04:26:09 [rank 0] epoch 1 step 24/100 loss 2.2498 lr 0.00984 4.6 img/s per worker
+04:26:11 [rank 0] epoch 1 step 25/100 loss 1.8130 lr 0.00983 4.6 img/s per worker
+04:26:12 [rank 0] epoch 1 step 26/100 loss 2.2238 lr 0.00982 4.7 img/s per worker
+04:26:14 [rank 0] epoch 1 step 27/100 loss 2.1249 lr 0.00980 4.7 img/s per worker
+04:26:16 [rank 0] epoch 1 step 28/100 loss 1.6338 lr 0.00979 4.6 img/s per worker
+04:26:18 [rank 0] epoch 1 step 29/100 loss 1.4156 lr 0.00977 4.7 img/s per worker
+04:26:19 [rank 0] epoch 1 step 30/100 loss 1.6898 lr 0.00976 4.7 img/s per worker
+04:26:21 [rank 0] epoch 1 step 31/100 loss 1.7575 lr 0.00974 4.7 img/s per worker
+04:26:23 [rank 0] epoch 1 step 32/100 loss 2.1358 lr 0.00972 4.7 img/s per worker
+04:26:24 [rank 0] epoch 1 step 33/100 loss 2.1150 lr 0.00970 4.7 img/s per worker
+04:26:26 [rank 0] epoch 1 step 34/100 loss 1.5374 lr 0.00969 4.7 img/s per worker
+04:26:28 [rank 0] epoch 1 step 35/100 loss 1.6666 lr 0.00967 4.7 img/s per worker
+04:26:29 [rank 0] epoch 1 step 36/100 loss 1.9555 lr 0.00965 4.7 img/s per worker
+04:26:31 [rank 0] epoch 1 step 37/100 loss 1.7612 lr 0.00963 4.7 img/s per worker
+04:26:33 [rank 0] epoch 1 step 38/100 loss 1.3656 lr 0.00961 4.7 img/s per worker
+04:26:34 [rank 0] epoch 1 step 39/100 loss 1.2311 lr 0.00959 4.7 img/s per worker
+04:26:36 [rank 0] epoch 1 step 40/100 loss 1.9151 lr 0.00957 4.7 img/s per worker
+04:26:38 [rank 0] epoch 1 step 41/100 loss 0.8862 lr 0.00955 4.7 img/s per worker
+04:26:39 [rank 0] epoch 1 step 42/100 loss 1.2281 lr 0.00952 4.7 img/s per worker
+04:26:41 [rank 0] epoch 1 step 43/100 loss 2.2875 lr 0.00950 4.7 img/s per worker
+04:26:43 [rank 0] epoch 1 step 44/100 loss 1.1426 lr 0.00948 4.7 img/s per worker
+04:26:45 [rank 0] epoch 1 step 45/100 loss 1.1215 lr 0.00946 4.7 img/s per worker
+04:26:47 [rank 0] epoch 1 step 46/100 loss 1.2358 lr 0.00943 4.6 img/s per worker
+04:26:49 [rank 0] epoch 1 step 47/100 loss 1.5065 lr 0.00941 4.6 img/s per worker
+04:26:50 [rank 0] epoch 1 step 48/100 loss 0.9632 lr 0.00938 4.6 img/s per worker
+04:26:52 [rank 0] epoch 1 step 49/100 loss 1.6064 lr 0.00936 4.6 img/s per worker
+04:26:54 [rank 0] epoch 1 step 50/100 loss 1.3734 lr 0.00933 4.6 img/s per worker
+04:26:54 [rank 0] Saved checkpoint step_00000050.pt
+04:27:07 [rank 0] epoch 1 step 51/100 loss 1.0089 lr 0.00930 4.6 img/s per worker
+04:27:09 [rank 0] epoch 1 step 52/100 loss 1.8837 lr 0.00928 4.6 img/s per worker
+04:27:10 [rank 0] epoch 1 step 53/100 loss 1.4404 lr 0.00925 4.6 img/s per worker
+04:27:12 [rank 0] epoch 1 step 54/100 loss 0.8205 lr 0.00922 4.6 img/s per worker
+04:27:14 [rank 0] epoch 1 step 55/100 loss 0.6592 lr 0.00919 4.6 img/s per worker
+04:27:15 [rank 0] epoch 1 step 56/100 loss 0.9367 lr 0.00916 4.6 img/s per worker
+04:27:17 [rank 0] epoch 1 step 57/100 loss 0.9792 lr 0.00914 4.6 img/s per worker
+04:27:19 [rank 0] epoch 1 step 58/100 loss 1.2047 lr 0.00911 4.6 img/s per worker
+04:27:21 [rank 0] epoch 1 step 59/100 loss 0.7458 lr 0.00908 4.6 img/s per worker
+04:27:22 [rank 0] epoch 1 step 60/100 loss 0.6289 lr 0.00905 4.6 img/s per worker
+04:27:24 [rank 0] epoch 1 step 61/100 loss 1.2189 lr 0.00901 4.6 img/s per worker
+04:27:26 [rank 0] epoch 1 step 62/100 loss 1.3118 lr 0.00898 4.6 img/s per worker
+04:27:28 [rank 0] epoch 1 step 63/100 loss 1.6509 lr 0.00895 4.6 img/s per worker
+04:27:29 [rank 0] epoch 1 step 64/100 loss 0.7364 lr 0.00892 4.6 img/s per worker
+04:27:31 [rank 0] epoch 1 step 65/100 loss 0.4403 lr 0.00889 4.6 img/s per worker
+04:27:33 [rank 0] epoch 1 step 66/100 loss 1.2346 lr 0.00885 4.6 img/s per worker
+04:27:35 [rank 0] epoch 1 step 67/100 loss 0.6818 lr 0.00882 4.6 img/s per worker
+04:27:36 [rank 0] epoch 1 step 68/100 loss 1.2186 lr 0.00878 4.6 img/s per worker
+04:27:38 [rank 0] epoch 1 step 69/100 loss 1.0673 lr 0.00875 4.6 img/s per worker
+04:27:40 [rank 0] epoch 1 step 70/100 loss 0.9860 lr 0.00872 4.6 img/s per worker
+04:27:41 [rank 0] epoch 1 step 71/100 loss 0.9696 lr 0.00868 4.6 img/s per worker
+04:27:43 [rank 0] epoch 1 step 72/100 loss 1.3821 lr 0.00864 4.6 img/s per worker
+04:27:45 [rank 0] epoch 1 step 73/100 loss 1.0878 lr 0.00861 4.6 img/s per worker
+04:27:46 [rank 0] epoch 1 step 74/100 loss 1.1734 lr 0.00857 4.6 img/s per worker
+04:27:48 [rank 0] epoch 1 step 75/100 loss 1.6071 lr 0.00854 4.6 img/s per worker
+04:27:50 [rank 0] epoch 1 step 76/100 loss 1.1520 lr 0.00850 4.6 img/s per worker
+04:27:52 [rank 0] epoch 1 step 77/100 loss 1.6742 lr 0.00846 4.6 img/s per worker
+04:27:53 [rank 0] epoch 1 step 78/100 loss 0.9437 lr 0.00842 4.6 img/s per worker
+04:27:55 [rank 0] epoch 1 step 79/100 loss 0.3059 lr 0.00838 4.6 img/s per worker
+04:27:57 [rank 0] epoch 1 step 80/100 loss 0.8659 lr 0.00835 4.6 img/s per worker
+04:27:58 [rank 0] epoch 1 step 81/100 loss 0.8742 lr 0.00831 4.6 img/s per worker
+04:28:00 [rank 0] epoch 1 step 82/100 loss 0.8697 lr 0.00827 4.6 img/s per worker
+04:28:02 [rank 0] epoch 1 step 83/100 loss 1.1093 lr 0.00823 4.6 img/s per worker
+04:28:03 [rank 0] epoch 1 step 84/100 loss 1.0210 lr 0.00819 4.6 img/s per worker
+04:28:05 [rank 0] epoch 1 step 85/100 loss 1.1133 lr 0.00815 4.7 img/s per worker
+04:28:07 [rank 0] epoch 1 step 86/100 loss 0.7055 lr 0.00811 4.7 img/s per worker
+04:28:08 [rank 0] epoch 1 step 87/100 loss 1.1953 lr 0.00806 4.7 img/s per worker
+04:28:10 [rank 0] epoch 1 step 88/100 loss 0.6232 lr 0.00802 4.7 img/s per worker
+04:28:12 [rank 0] epoch 1 step 89/100 loss 1.8068 lr 0.00798 4.7 img/s per worker
+04:28:13 [rank 0] epoch 1 step 90/100 loss 0.9275 lr 0.00794 4.7 img/s per worker
+04:28:15 [rank 0] epoch 1 step 91/100 loss 0.8459 lr 0.00790 4.7 img/s per worker
+04:28:17 [rank 0] epoch 1 step 92/100 loss 1.5039 lr 0.00785 4.7 img/s per worker
+04:28:18 [rank 0] epoch 1 step 93/100 loss 1.2930 lr 0.00781 4.7 img/s per worker
+04:28:20 [rank 0] epoch 1 step 94/100 loss 1.2923 lr 0.00777 4.7 img/s per worker
+04:28:22 [rank 0] epoch 1 step 95/100 loss 0.6935 lr 0.00772 4.7 img/s per worker
+04:28:23 [rank 0] epoch 1 step 96/100 loss 0.3596 lr 0.00768 4.7 img/s per worker
+04:28:25 [rank 0] epoch 1 step 97/100 loss 0.5972 lr 0.00763 4.7 img/s per worker
+04:28:27 [rank 0] epoch 1 step 98/100 loss 0.5501 lr 0.00759 4.7 img/s per worker
+04:28:29 [rank 0] epoch 1 step 99/100 loss 1.1623 lr 0.00755 4.7 img/s per worker
+04:28:30 [rank 0] epoch 1 step 100/100 loss 0.7149 lr 0.00750 4.7 img/s per worker
+04:28:31 [rank 0] Saved checkpoint step_00000100.pt
+04:28:42 [rank 0] epoch 1 done: train loss 1.4774 acc 0.498 | val loss 1.0344 acc 0.670 | 172.7s, 9.3 img/s
+2026-12-27T04:28:42.313628Z epoch=1 val_accuracy=0.6700 val_loss=1.0344 train_loss=1.4774 cpu_seconds=407.2
+04:28:43 [rank 0] Saved checkpoint step_00000100.pt
+04:28:45 [rank 0] epoch 2 step 1/100 loss 0.8920 lr 0.00745 4.7 img/s per worker
+04:28:46 [rank 0] epoch 2 step 2/100 loss 0.8241 lr 0.00741 4.7 img/s per worker
+04:28:48 [rank 0] epoch 2 step 3/100 loss 0.9081 lr 0.00736 4.6 img/s per worker
+04:28:50 [rank 0] epoch 2 step 4/100 loss 0.8081 lr 0.00732 4.6 img/s per worker
+04:28:52 [rank 0] epoch 2 step 5/100 loss 0.7511 lr 0.00727 4.6 img/s per worker
+04:28:54 [rank 0] epoch 2 step 6/100 loss 0.4781 lr 0.00722 4.6 img/s per worker
+04:28:55 [rank 0] epoch 2 step 7/100 loss 0.8852 lr 0.00718 4.6 img/s per worker
+04:28:57 [rank 0] epoch 2 step 8/100 loss 0.6100 lr 0.00713 4.6 img/s per worker
+04:28:59 [rank 0] epoch 2 step 9/100 loss 1.1440 lr 0.00708 4.6 img/s per worker
+04:29:00 [rank 0] epoch 2 step 10/100 loss 0.6979 lr 0.00703 4.7 img/s per worker
+04:29:02 [rank 0] epoch 2 step 11/100 loss 1.5267 lr 0.00699 4.6 img/s per worker
+04:29:04 [rank 0] epoch 2 step 12/100 loss 0.9031 lr 0.00694 4.6 img/s per worker
+04:29:06 [rank 0] epoch 2 step 13/100 loss 0.4173 lr 0.00689 4.6 img/s per worker
+04:29:07 [rank 0] epoch 2 step 14/100 loss 1.5439 lr 0.00684 4.6 img/s per worker
+04:29:09 [rank 0] epoch 2 step 15/100 loss 1.3775 lr 0.00679 4.6 img/s per worker
+04:29:11 [rank 0] epoch 2 step 16/100 loss 1.0454 lr 0.00674 4.6 img/s per worker
+04:29:13 [rank 0] epoch 2 step 17/100 loss 0.9243 lr 0.00669 4.6 img/s per worker
+04:29:14 [rank 0] epoch 2 step 18/100 loss 0.5351 lr 0.00664 4.6 img/s per worker
+04:29:16 [rank 0] epoch 2 step 19/100 loss 1.0456 lr 0.00659 4.6 img/s per worker
+04:29:18 [rank 0] epoch 2 step 20/100 loss 1.2496 lr 0.00655 4.6 img/s per worker
+04:29:19 [rank 0] epoch 2 step 21/100 loss 0.8819 lr 0.00650 4.6 img/s per worker
+04:29:21 [rank 0] epoch 2 step 22/100 loss 0.7402 lr 0.00645 4.6 img/s per worker
+04:29:23 [rank 0] epoch 2 step 23/100 loss 0.7724 lr 0.00639 4.6 img/s per worker
+04:29:25 [rank 0] epoch 2 step 24/100 loss 0.5262 lr 0.00634 4.6 img/s per worker
+04:29:26 [rank 0] epoch 2 step 25/100 loss 0.7706 lr 0.00629 4.6 img/s per worker
+04:29:28 [rank 0] epoch 2 step 26/100 loss 0.4641 lr 0.00624 4.6 img/s per worker
+04:29:30 [rank 0] epoch 2 step 27/100 loss 0.7746 lr 0.00619 4.6 img/s per worker
+04:29:31 [rank 0] epoch 2 step 28/100 loss 0.5086 lr 0.00614 4.7 img/s per worker
+04:29:33 [rank 0] epoch 2 step 29/100 loss 0.5039 lr 0.00609 4.6 img/s per worker
+04:29:35 [rank 0] epoch 2 step 30/100 loss 0.3436 lr 0.00604 4.6 img/s per worker
+04:29:36 [rank 0] epoch 2 step 31/100 loss 0.3499 lr 0.00599 4.7 img/s per worker
+04:29:38 [rank 0] epoch 2 step 32/100 loss 0.6439 lr 0.00594 4.6 img/s per worker
+04:29:40 [rank 0] epoch 2 step 33/100 loss 0.2939 lr 0.00589 4.6 img/s per worker
+04:29:42 [rank 0] epoch 2 step 34/100 loss 1.2576 lr 0.00583 4.6 img/s per worker
+04:29:44 [rank 0] epoch 2 step 35/100 loss 0.9570 lr 0.00578 4.6 img/s per worker
+04:29:45 [rank 0] epoch 2 step 36/100 loss 0.4510 lr 0.00573 4.6 img/s per worker
+04:29:47 [rank 0] epoch 2 step 37/100 loss 0.3453 lr 0.00568 4.6 img/s per worker
+04:29:49 [rank 0] epoch 2 step 38/100 loss 0.5485 lr 0.00563 4.6 img/s per worker
+04:29:50 [rank 0] epoch 2 step 39/100 loss 0.5055 lr 0.00557 4.6 img/s per worker
+04:29:52 [rank 0] epoch 2 step 40/100 loss 0.5825 lr 0.00552 4.6 img/s per worker
+04:29:54 [rank 0] epoch 2 step 41/100 loss 0.7119 lr 0.00547 4.6 img/s per worker
+04:29:56 [rank 0] epoch 2 step 42/100 loss 0.9790 lr 0.00542 4.6 img/s per worker
+04:29:57 [rank 0] epoch 2 step 43/100 loss 0.6246 lr 0.00537 4.6 img/s per worker
+04:29:59 [rank 0] epoch 2 step 44/100 loss 0.1757 lr 0.00531 4.6 img/s per worker
+04:30:01 [rank 0] epoch 2 step 45/100 loss 0.6478 lr 0.00526 4.6 img/s per worker
+04:30:02 [rank 0] epoch 2 step 46/100 loss 0.4821 lr 0.00521 4.6 img/s per worker
+04:30:04 [rank 0] epoch 2 step 47/100 loss 1.0557 lr 0.00516 4.7 img/s per worker
+04:30:06 [rank 0] epoch 2 step 48/100 loss 0.8975 lr 0.00510 4.6 img/s per worker
+04:30:07 [rank 0] epoch 2 step 49/100 loss 1.0134 lr 0.00505 4.6 img/s per worker
+04:30:09 [rank 0] epoch 2 step 50/100 loss 0.1753 lr 0.00500 4.7 img/s per worker
+04:30:09 [rank 0] Saved checkpoint step_00000150.pt
+04:30:23 [rank 0] epoch 2 step 51/100 loss 0.3037 lr 0.00495 4.6 img/s per worker
+04:30:25 [rank 0] epoch 2 step 52/100 loss 0.6122 lr 0.00490 4.6 img/s per worker
+04:30:27 [rank 0] epoch 2 step 53/100 loss 0.3742 lr 0.00484 4.6 img/s per worker
+04:30:29 [rank 0] epoch 2 step 54/100 loss 0.2856 lr 0.00479 4.6 img/s per worker
+04:30:30 [rank 0] epoch 2 step 55/100 loss 0.0495 lr 0.00474 4.6 img/s per worker
+04:30:32 [rank 0] epoch 2 step 56/100 loss 0.3911 lr 0.00469 4.6 img/s per worker
+04:30:34 [rank 0] epoch 2 step 57/100 loss 0.4217 lr 0.00463 4.6 img/s per worker
+04:30:35 [rank 0] epoch 2 step 58/100 loss 0.5351 lr 0.00458 4.6 img/s per worker
+04:30:37 [rank 0] epoch 2 step 59/100 loss 1.2844 lr 0.00453 4.6 img/s per worker
+04:30:39 [rank 0] epoch 2 step 60/100 loss 0.3861 lr 0.00448 4.6 img/s per worker
+04:30:39 [rank 1] Simulated failure: rank 1 crashing at global step 160
+W1227 04:30:39.609000 32216 .venv\Lib\site-packages\torch\multiprocessing\spawn.py:174] Terminating process 20800 via signal SIGTERM
+04:30:39 [launcher] Attempt 0 failed: process 1 terminated with exit code 17
+04:30:39 [launcher] Restarting from the last valid checkpoint (1 restart(s) left)
+04:30:39 [launcher] Attempt 1: starting 2 worker(s) on 127.0.0.1:56343
+[W1227 04:30:47.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [crs.rvslabs.io]:56343 (system error: 10049 - L�adresse demand�e n�est pas valide dans son contexte.).
+[W1227 04:30:47.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [crs.rvslabs.io]:56343 (system error: 10049 - L�adresse demand�e n�est pas valide dans son contexte.).
+04:30:48 [rank 0] Resumed from step_00000150.pt (epoch 1, step 50/100, global step 150)
+04:30:49 [rank 0] MLflow run fault-after-ckpt (2b50ba5973c44cc192e2778c58fb342a) in experiment 'phase9-evaluation'
+04:30:49 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 2, 2 threads/worker, 100 steps/epoch x 8 per worker
+04:30:52 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+04:30:52 [rank 0] epoch 2 step 51/100 loss 0.3037 lr 0.00495 3.2 img/s per worker
+04:30:53 [rank 0] epoch 2 step 52/100 loss 0.6122 lr 0.00490 3.9 img/s per worker
+04:30:55 [rank 0] epoch 2 step 53/100 loss 0.3742 lr 0.00484 4.1 img/s per worker
+04:30:57 [rank 0] epoch 2 step 54/100 loss 0.2856 lr 0.00479 4.2 img/s per worker
+04:30:59 [rank 0] epoch 2 step 55/100 loss 0.0495 lr 0.00474 4.3 img/s per worker
+04:31:00 [rank 0] epoch 2 step 56/100 loss 0.3911 lr 0.00469 4.4 img/s per worker
+04:31:02 [rank 0] epoch 2 step 57/100 loss 0.4217 lr 0.00463 4.4 img/s per worker
+04:31:04 [rank 0] epoch 2 step 58/100 loss 0.5351 lr 0.00458 4.4 img/s per worker
+04:31:05 [rank 0] epoch 2 step 59/100 loss 1.2844 lr 0.00453 4.4 img/s per worker
+04:31:07 [rank 0] epoch 2 step 60/100 loss 0.3861 lr 0.00448 4.5 img/s per worker
+04:31:09 [rank 0] epoch 2 step 61/100 loss 0.3361 lr 0.00443 4.5 img/s per worker
+04:31:10 [rank 0] epoch 2 step 62/100 loss 0.4616 lr 0.00437 4.5 img/s per worker
+04:31:12 [rank 0] epoch 2 step 63/100 loss 0.7583 lr 0.00432 4.5 img/s per worker
+04:31:14 [rank 0] epoch 2 step 64/100 loss 0.4523 lr 0.00427 4.5 img/s per worker
+04:31:16 [rank 0] epoch 2 step 65/100 loss 0.2568 lr 0.00422 4.5 img/s per worker
+04:31:17 [rank 0] epoch 2 step 66/100 loss 0.2575 lr 0.00417 4.6 img/s per worker
+04:31:19 [rank 0] epoch 2 step 67/100 loss 1.1300 lr 0.00411 4.5 img/s per worker
+04:31:21 [rank 0] epoch 2 step 68/100 loss 0.6857 lr 0.00406 4.6 img/s per worker
+04:31:22 [rank 0] epoch 2 step 69/100 loss 0.5292 lr 0.00401 4.6 img/s per worker
+04:31:24 [rank 0] epoch 2 step 70/100 loss 0.1080 lr 0.00396 4.6 img/s per worker
+04:31:26 [rank 0] epoch 2 step 71/100 loss 0.7284 lr 0.00391 4.6 img/s per worker
+04:31:27 [rank 0] epoch 2 step 72/100 loss 0.6111 lr 0.00386 4.6 img/s per worker
+04:31:29 [rank 0] epoch 2 step 73/100 loss 0.7725 lr 0.00381 4.6 img/s per worker
+04:31:31 [rank 0] epoch 2 step 74/100 loss 0.8451 lr 0.00376 4.6 img/s per worker
+04:31:33 [rank 0] epoch 2 step 75/100 loss 0.2657 lr 0.00371 4.6 img/s per worker
+04:31:34 [rank 0] epoch 2 step 76/100 loss 0.5492 lr 0.00366 4.6 img/s per worker
+04:31:36 [rank 0] epoch 2 step 77/100 loss 1.1102 lr 0.00361 4.6 img/s per worker
+04:31:38 [rank 0] epoch 2 step 78/100 loss 0.6164 lr 0.00355 4.6 img/s per worker
+04:31:39 [rank 0] epoch 2 step 79/100 loss 0.5835 lr 0.00350 4.6 img/s per worker
+04:31:41 [rank 0] epoch 2 step 80/100 loss 0.5785 lr 0.00345 4.6 img/s per worker
+04:31:43 [rank 0] epoch 2 step 81/100 loss 0.0826 lr 0.00341 4.6 img/s per worker
+04:31:45 [rank 0] epoch 2 step 82/100 loss 0.3589 lr 0.00336 4.6 img/s per worker
+04:31:46 [rank 0] epoch 2 step 83/100 loss 0.3171 lr 0.00331 4.6 img/s per worker
+04:31:48 [rank 0] epoch 2 step 84/100 loss 0.6448 lr 0.00326 4.6 img/s per worker
+04:31:50 [rank 0] epoch 2 step 85/100 loss 0.8839 lr 0.00321 4.6 img/s per worker
+04:31:52 [rank 0] epoch 2 step 86/100 loss 0.6126 lr 0.00316 4.6 img/s per worker
+04:31:53 [rank 0] epoch 2 step 87/100 loss 0.3532 lr 0.00311 4.6 img/s per worker
+04:31:55 [rank 0] epoch 2 step 88/100 loss 0.4500 lr 0.00306 4.6 img/s per worker
+04:31:57 [rank 0] epoch 2 step 89/100 loss 0.3260 lr 0.00301 4.6 img/s per worker
+04:31:58 [rank 0] epoch 2 step 90/100 loss 0.7237 lr 0.00297 4.6 img/s per worker
+04:32:00 [rank 0] epoch 2 step 91/100 loss 0.1661 lr 0.00292 4.6 img/s per worker
+04:32:02 [rank 0] epoch 2 step 92/100 loss 0.7295 lr 0.00287 4.6 img/s per worker
+04:32:03 [rank 0] epoch 2 step 93/100 loss 0.5379 lr 0.00282 4.6 img/s per worker
+04:32:05 [rank 0] epoch 2 step 94/100 loss 0.7609 lr 0.00278 4.6 img/s per worker
+04:32:07 [rank 0] epoch 2 step 95/100 loss 0.8193 lr 0.00273 4.6 img/s per worker
+04:32:08 [rank 0] epoch 2 step 96/100 loss 0.6419 lr 0.00268 4.6 img/s per worker
+04:32:10 [rank 0] epoch 2 step 97/100 loss 1.2320 lr 0.00264 4.6 img/s per worker
+04:32:12 [rank 0] epoch 2 step 98/100 loss 0.2806 lr 0.00259 4.6 img/s per worker
+04:32:14 [rank 0] epoch 2 step 99/100 loss 0.9261 lr 0.00255 4.6 img/s per worker
+04:32:15 [rank 0] epoch 2 step 100/100 loss 0.3556 lr 0.00250 4.6 img/s per worker
+04:32:16 [rank 0] Saved checkpoint step_00000200.pt
+04:32:27 [rank 0] epoch 2 done: train loss 0.5987 acc 0.801 | val loss 0.6912 acc 0.772 | 87.2s, 9.2 img/s
+2026-12-27T04:32:27.326086Z epoch=2 val_accuracy=0.7725 val_loss=0.6912 train_loss=0.5987 cpu_seconds=209.7
+04:32:27 [rank 0] Saved checkpoint step_00000200.pt
+04:32:29 [rank 0] epoch 3 step 1/100 loss 0.3357 lr 0.00245 5.2 img/s per worker
+04:32:31 [rank 0] epoch 3 step 2/100 loss 0.1528 lr 0.00241 4.4 img/s per worker
+04:32:33 [rank 0] epoch 3 step 3/100 loss 0.4569 lr 0.00237 4.4 img/s per worker
+04:32:35 [rank 0] epoch 3 step 4/100 loss 0.0903 lr 0.00232 4.5 img/s per worker
+04:32:36 [rank 0] epoch 3 step 5/100 loss 0.9681 lr 0.00228 4.5 img/s per worker
+04:32:38 [rank 0] epoch 3 step 6/100 loss 0.3802 lr 0.00223 4.6 img/s per worker
+04:32:39 [rank 0] epoch 3 step 7/100 loss 0.1514 lr 0.00219 4.6 img/s per worker
+04:32:41 [rank 0] epoch 3 step 8/100 loss 0.7098 lr 0.00215 4.6 img/s per worker
+04:32:43 [rank 0] epoch 3 step 9/100 loss 0.3897 lr 0.00210 4.6 img/s per worker
+04:32:45 [rank 0] epoch 3 step 10/100 loss 0.4694 lr 0.00206 4.6 img/s per worker
+04:32:46 [rank 0] epoch 3 step 11/100 loss 0.4060 lr 0.00202 4.6 img/s per worker
+04:32:48 [rank 0] epoch 3 step 12/100 loss 1.1237 lr 0.00198 4.7 img/s per worker
+04:32:50 [rank 0] epoch 3 step 13/100 loss 0.2509 lr 0.00194 4.6 img/s per worker
+04:32:52 [rank 0] epoch 3 step 14/100 loss 0.3897 lr 0.00189 4.6 img/s per worker
+04:32:53 [rank 0] epoch 3 step 15/100 loss 0.7153 lr 0.00185 4.6 img/s per worker
+04:32:55 [rank 0] epoch 3 step 16/100 loss 0.3323 lr 0.00181 4.7 img/s per worker
+04:32:57 [rank 0] epoch 3 step 17/100 loss 0.2091 lr 0.00177 4.6 img/s per worker
+04:32:58 [rank 0] epoch 3 step 18/100 loss 0.1219 lr 0.00173 4.6 img/s per worker
+04:33:00 [rank 0] epoch 3 step 19/100 loss 0.6496 lr 0.00169 4.7 img/s per worker
+04:33:02 [rank 0] epoch 3 step 20/100 loss 0.3864 lr 0.00165 4.6 img/s per worker
+04:33:04 [rank 0] epoch 3 step 21/100 loss 0.2049 lr 0.00162 4.6 img/s per worker
+04:33:05 [rank 0] epoch 3 step 22/100 loss 0.6655 lr 0.00158 4.6 img/s per worker
+04:33:07 [rank 0] epoch 3 step 23/100 loss 0.1924 lr 0.00154 4.6 img/s per worker
+04:33:09 [rank 0] epoch 3 step 24/100 loss 0.4662 lr 0.00150 4.6 img/s per worker
+04:33:11 [rank 0] epoch 3 step 25/100 loss 0.1203 lr 0.00146 4.6 img/s per worker
+04:33:12 [rank 0] epoch 3 step 26/100 loss 0.0407 lr 0.00143 4.6 img/s per worker
+04:33:14 [rank 0] epoch 3 step 27/100 loss 0.1778 lr 0.00139 4.6 img/s per worker
+04:33:16 [rank 0] epoch 3 step 28/100 loss 0.6422 lr 0.00136 4.6 img/s per worker
+04:33:18 [rank 0] epoch 3 step 29/100 loss 0.3084 lr 0.00132 4.6 img/s per worker
+04:33:19 [rank 0] epoch 3 step 30/100 loss 0.9756 lr 0.00128 4.6 img/s per worker
+04:33:21 [rank 0] epoch 3 step 31/100 loss 0.5240 lr 0.00125 4.6 img/s per worker
+04:33:22 [rank 0] epoch 3 step 32/100 loss 0.2894 lr 0.00122 4.6 img/s per worker
+04:33:24 [rank 0] epoch 3 step 33/100 loss 0.4498 lr 0.00118 4.6 img/s per worker
+04:33:26 [rank 0] epoch 3 step 34/100 loss 0.1038 lr 0.00115 4.6 img/s per worker
+04:33:27 [rank 0] epoch 3 step 35/100 loss 0.8940 lr 0.00111 4.7 img/s per worker
+04:33:29 [rank 0] epoch 3 step 36/100 loss 0.1367 lr 0.00108 4.7 img/s per worker
+04:33:31 [rank 0] epoch 3 step 37/100 loss 0.1579 lr 0.00105 4.7 img/s per worker
+04:33:32 [rank 0] epoch 3 step 38/100 loss 0.1938 lr 0.00102 4.7 img/s per worker
+04:33:34 [rank 0] epoch 3 step 39/100 loss 0.3687 lr 0.00099 4.7 img/s per worker
+04:33:36 [rank 0] epoch 3 step 40/100 loss 0.0767 lr 0.00095 4.7 img/s per worker
+04:33:38 [rank 0] epoch 3 step 41/100 loss 0.2627 lr 0.00092 4.7 img/s per worker
+04:33:39 [rank 0] epoch 3 step 42/100 loss 0.2456 lr 0.00089 4.7 img/s per worker
+04:33:41 [rank 0] epoch 3 step 43/100 loss 0.3226 lr 0.00086 4.7 img/s per worker
+04:33:43 [rank 0] epoch 3 step 44/100 loss 0.6192 lr 0.00084 4.7 img/s per worker
+04:33:45 [rank 0] epoch 3 step 45/100 loss 0.0396 lr 0.00081 4.6 img/s per worker
+04:33:47 [rank 0] epoch 3 step 46/100 loss 0.3958 lr 0.00078 4.6 img/s per worker
+04:33:48 [rank 0] epoch 3 step 47/100 loss 0.5536 lr 0.00075 4.6 img/s per worker
+04:33:50 [rank 0] epoch 3 step 48/100 loss 0.2340 lr 0.00072 4.6 img/s per worker
+04:33:52 [rank 0] epoch 3 step 49/100 loss 0.5273 lr 0.00070 4.6 img/s per worker
+04:33:53 [rank 0] epoch 3 step 50/100 loss 0.0230 lr 0.00067 4.6 img/s per worker
+04:33:54 [rank 0] Saved checkpoint step_00000250.pt
+04:34:07 [rank 0] epoch 3 step 51/100 loss 1.1031 lr 0.00064 4.6 img/s per worker
+04:34:08 [rank 0] epoch 3 step 52/100 loss 0.2073 lr 0.00062 4.6 img/s per worker
+04:34:10 [rank 0] epoch 3 step 53/100 loss 0.4289 lr 0.00059 4.6 img/s per worker
+04:34:12 [rank 0] epoch 3 step 54/100 loss 0.4031 lr 0.00057 4.6 img/s per worker
+04:34:14 [rank 0] epoch 3 step 55/100 loss 0.2556 lr 0.00054 4.6 img/s per worker
+04:34:15 [rank 0] epoch 3 step 56/100 loss 1.0478 lr 0.00052 4.6 img/s per worker
+04:34:17 [rank 0] epoch 3 step 57/100 loss 0.1511 lr 0.00050 4.6 img/s per worker
+04:34:19 [rank 0] epoch 3 step 58/100 loss 0.4563 lr 0.00048 4.6 img/s per worker
+04:34:20 [rank 0] epoch 3 step 59/100 loss 0.6462 lr 0.00045 4.6 img/s per worker
+04:34:22 [rank 0] epoch 3 step 60/100 loss 0.3122 lr 0.00043 4.6 img/s per worker
+04:34:24 [rank 0] epoch 3 step 61/100 loss 0.0613 lr 0.00041 4.6 img/s per worker
+04:34:26 [rank 0] epoch 3 step 62/100 loss 0.1293 lr 0.00039 4.6 img/s per worker
+04:34:27 [rank 0] epoch 3 step 63/100 loss 0.2400 lr 0.00037 4.6 img/s per worker
+04:34:29 [rank 0] epoch 3 step 64/100 loss 1.0138 lr 0.00035 4.6 img/s per worker
+04:34:31 [rank 0] epoch 3 step 65/100 loss 0.6891 lr 0.00033 4.6 img/s per worker
+04:34:32 [rank 0] epoch 3 step 66/100 loss 0.3384 lr 0.00031 4.6 img/s per worker
+04:34:34 [rank 0] epoch 3 step 67/100 loss 0.3107 lr 0.00030 4.6 img/s per worker
+04:34:36 [rank 0] epoch 3 step 68/100 loss 0.8435 lr 0.00028 4.6 img/s per worker
+04:34:38 [rank 0] epoch 3 step 69/100 loss 0.0978 lr 0.00026 4.6 img/s per worker
+04:34:39 [rank 0] epoch 3 step 70/100 loss 0.3073 lr 0.00024 4.6 img/s per worker
+04:34:41 [rank 0] epoch 3 step 71/100 loss 0.2048 lr 0.00023 4.6 img/s per worker
+04:34:43 [rank 0] epoch 3 step 72/100 loss 0.2605 lr 0.00021 4.6 img/s per worker
+04:34:45 [rank 0] epoch 3 step 73/100 loss 0.5205 lr 0.00020 4.6 img/s per worker
+04:34:46 [rank 0] epoch 3 step 74/100 loss 0.0701 lr 0.00018 4.6 img/s per worker
+04:34:48 [rank 0] epoch 3 step 75/100 loss 0.0777 lr 0.00017 4.6 img/s per worker
+04:34:50 [rank 0] epoch 3 step 76/100 loss 0.6211 lr 0.00016 4.6 img/s per worker
+04:34:52 [rank 0] epoch 3 step 77/100 loss 0.5741 lr 0.00014 4.6 img/s per worker
+04:34:53 [rank 0] epoch 3 step 78/100 loss 0.1362 lr 0.00013 4.6 img/s per worker
+04:34:55 [rank 0] epoch 3 step 79/100 loss 0.1107 lr 0.00012 4.6 img/s per worker
+04:34:57 [rank 0] epoch 3 step 80/100 loss 0.4807 lr 0.00011 4.6 img/s per worker
+04:34:58 [rank 0] epoch 3 step 81/100 loss 0.5191 lr 0.00010 4.6 img/s per worker
+04:35:00 [rank 0] epoch 3 step 82/100 loss 0.4374 lr 0.00009 4.6 img/s per worker
+04:35:02 [rank 0] epoch 3 step 83/100 loss 1.2417 lr 0.00008 4.6 img/s per worker
+04:35:04 [rank 0] epoch 3 step 84/100 loss 0.0846 lr 0.00007 4.6 img/s per worker
+04:35:05 [rank 0] epoch 3 step 85/100 loss 0.2937 lr 0.00006 4.6 img/s per worker
+04:35:07 [rank 0] epoch 3 step 86/100 loss 1.1321 lr 0.00005 4.6 img/s per worker
+04:35:09 [rank 0] epoch 3 step 87/100 loss 0.4431 lr 0.00005 4.6 img/s per worker
+04:35:11 [rank 0] epoch 3 step 88/100 loss 0.1444 lr 0.00004 4.6 img/s per worker
+04:35:12 [rank 0] epoch 3 step 89/100 loss 0.2547 lr 0.00003 4.6 img/s per worker
+04:35:14 [rank 0] epoch 3 step 90/100 loss 0.2457 lr 0.00003 4.6 img/s per worker
+04:35:16 [rank 0] epoch 3 step 91/100 loss 0.2857 lr 0.00002 4.6 img/s per worker
+04:35:17 [rank 0] epoch 3 step 92/100 loss 0.4164 lr 0.00002 4.6 img/s per worker
+04:35:19 [rank 0] epoch 3 step 93/100 loss 0.0244 lr 0.00001 4.6 img/s per worker
+04:35:21 [rank 0] epoch 3 step 94/100 loss 0.4381 lr 0.00001 4.6 img/s per worker
+04:35:23 [rank 0] epoch 3 step 95/100 loss 0.2030 lr 0.00001 4.6 img/s per worker
+04:35:24 [rank 0] epoch 3 step 96/100 loss 0.1088 lr 0.00000 4.6 img/s per worker
+04:35:26 [rank 0] epoch 3 step 97/100 loss 0.4250 lr 0.00000 4.6 img/s per worker
+04:35:28 [rank 0] epoch 3 step 98/100 loss 0.3007 lr 0.00000 4.6 img/s per worker
+04:35:29 [rank 0] epoch 3 step 99/100 loss 0.4218 lr 0.00000 4.6 img/s per worker
+04:35:31 [rank 0] epoch 3 step 100/100 loss 0.0890 lr 0.00000 4.6 img/s per worker
+04:35:32 [rank 0] Saved checkpoint step_00000300.pt
+04:35:43 [rank 0] epoch 3 done: train loss 0.3960 acc 0.877 | val loss 0.6718 acc 0.775 | 173.2s, 9.2 img/s
+2026-12-27T04:35:43.280033Z epoch=3 val_accuracy=0.7750 val_loss=0.6718 train_loss=0.3960 cpu_seconds=611.5
+04:35:43 [rank 0] Saved checkpoint step_00000300.pt
+04:35:43 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+04:35:47 [train] Succeeded after 2 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\fault-after-ckpt.json

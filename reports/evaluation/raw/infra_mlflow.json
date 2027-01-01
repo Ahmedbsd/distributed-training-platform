@@ -1,0 +1,87 @@
+{
+  "recorded": "2026-12-31T03:42:05.144460+00:00",
+  "local": {
+    "uri": "sqlite:///C:/Users/PC/Desktop/PROJET MLOP/distributed-training-platform/mlruns/mlflow.db",
+    "log_metric": {
+      "mean_ms": 18.29,
+      "p50_ms": 15.97,
+      "p95_ms": 26.41,
+      "n": 200
+    },
+    "log_batch_50": {
+      "mean_ms": 40.27,
+      "p50_ms": 39.54,
+      "p95_ms": 46.79,
+      "n": 20
+    },
+    "search_runs": {
+      "mean_ms": 13.01,
+      "p50_ms": 12.78,
+      "p95_ms": 17.27,
+      "n": 20
+    },
+    "artifact_mb": 90.1,
+    "upload_s": 0.19,
+    "upload_mb_s": 465.3,
+    "download_s": 0.12,
+    "download_mb_s": 722.1
+  },
+  "phase9_runs": {
+    "runs": 8,
+    "finished": 8,
+    "metric_keys": [
+      "attempts",
+      "avg_cpu_percent",
+      "best_val_accuracy",
+      "cpu_seconds",
+      "cpu_seconds_total",
+      "epoch_seconds",
+      "learning_rate",
+      "peak_rss_gb",
+      "peak_worker_rss_gb",
+      "restarts",
+      "throughput_img_s",
+      "throughput_img_s_mean",
+      "train_accuracy",
+      "train_loss",
+      "train_loss_step",
+      "training_duration_s",
+      "val_accuracy",
+      "val_loss",
+      "wall_time_s"
+    ],
+    "params_per_run": 24.0
+  },
+  "server": {
+    "uri": "http://127.0.0.1:5000",
+    "log_metric": {
+      "mean_ms": 42.28,
+      "p50_ms": 39.0,
+      "p95_ms": 64.4,
+      "n": 200
+    },
+    "log_batch_50": {
+      "mean_ms": 62.49,
+      "p50_ms": 61.23,
+      "p95_ms": 71.87,
+      "n": 20
+    },
+    "search_runs": {
+      "mean_ms": 92.93,
+      "p50_ms": 73.95,
+      "p95_ms": 96.42,
+      "n": 20
+    },
+    "artifact_mb": 90.1,
+    "upload_s": 0.16,
+    "upload_mb_s": 558.6,
+    "download_s": 0.21,
+    "download_mb_s": 433.2
+  },
+  "registry_alias_lookup": {
+    "mean_ms": 37.01,
+    "p50_ms": 30.91,
+    "p95_ms": 43.61,
+    "n": 20
+  }
+}

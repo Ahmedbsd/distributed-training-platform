@@ -42,7 +42,7 @@ def main() -> None:
         if p.is_file()
     ]
     endpoint = f"{args.url.rstrip('/')}/v1/models/{args.model}:predict"
-    latencies, pods, errors, lock = [], Counter(), 0, threading.Lock()
+    latencies, pods, errors, lock, ended = [], Counter(), 0, threading.Lock(), []
     stop = time.monotonic() + args.seconds
 
     def worker(offset: int) -> None:
@@ -63,6 +63,8 @@ def main() -> None:
                 with lock:
                     errors += 1
             i += args.concurrency
+        with lock:
+            ended.append(time.monotonic())
 
     threads = [threading.Thread(target=worker, args=(n,)) for n in range(args.concurrency)]
     started = time.monotonic()
@@ -76,7 +78,7 @@ def main() -> None:
                 f"per pod {dict(pods)}",
                 flush=True,
             )
-    elapsed = time.monotonic() - started
+    elapsed = max(ended) - started  # when the last request returned, not the next progress tick
     print(
         json.dumps(
             {

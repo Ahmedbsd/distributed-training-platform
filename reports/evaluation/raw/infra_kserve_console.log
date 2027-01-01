@@ -1,0 +1,30 @@
+Wrote C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\infra_kserve.json
+Wrote C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\infra_kserve.json
+--- 1 concurrent clients for 45s
+     15s  191 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 191}
+     30s  383 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 383}
+     45s  579 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 579}
+     60s  580 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 580}
+  {"seconds": 45.1, "concurrency": 1, "requests": 580, "errors": 0, "throughput_rps": 12.87, "latency_ms_p50": 74.8, "latency_ms_p95": 93.3, "requests_per_pod": {"food101-classifier-predictor-5dc5dfd867-9sjsm": 580}}
+Wrote C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\infra_kserve.json
+--- 2 concurrent clients for 45s
+     15s  204 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 204}
+     30s  416 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 416}
+     45s  612 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 612}
+     60s  614 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 614}
+  {"seconds": 45.1, "concurrency": 2, "requests": 614, "errors": 0, "throughput_rps": 13.61, "latency_ms_p50": 141.9, "latency_ms_p95": 178.6, "requests_per_pod": {"food101-classifier-predictor-5dc5dfd867-9sjsm": 614}}
+Wrote C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\infra_kserve.json
+--- 4 concurrent clients for 45s
+     15s  195 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 195}
+     30s  391 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 391}
+     45s  586 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 586}
+     60s  590 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 590}
+  {"seconds": 45.3, "concurrency": 4, "requests": 590, "errors": 0, "throughput_rps": 13.03, "latency_ms_p50": 292.4, "latency_ms_p95": 398.4, "requests_per_pod": {"food101-classifier-predictor-5dc5dfd867-9sjsm": 590}}
+Wrote C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\infra_kserve.json
+--- 8 concurrent clients for 45s
+     15s  203 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 203}
+     30s  412 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 412}
+     45s  618 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 618}
+     60s  626 requests, 0 errors, per pod {'food101-classifier-predictor-5dc5dfd867-9sjsm': 626}
+  {"seconds": 45.5, "concurrency": 8, "requests": 626, "errors": 0, "throughput_rps": 13.74, "latency_ms_p50": 565.2, "latency_ms_p95": 675.2, "requests_per_pod": {"food101-classifier-predictor-5dc5dfd867-9sjsm": 626}}
+Wrote C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\infra_kserve.json

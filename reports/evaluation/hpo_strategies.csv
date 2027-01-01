@@ -1,0 +1,4 @@
+algorithm,trials,succeeded,early_stopped,best_val_accuracy,duration_minutes,trial_minutes_total,cpu_minutes,reserved_cpu_minutes,target_val_accuracy,minutes_to_target,trials_to_target,cpu_minutes_to_target,relative_target,minutes_to_relative_target,trials_to_relative_target,cpu_minutes_to_relative_target
+random,10,5,5,0.44,26.567,46.083,55.668,92.167,0.7,,,,0.538,,,
+bayesianoptimization,10,9,1,0.598,42.633,72.967,94.117,145.933,0.7,,,,0.538,14.65,4,36.295
+tpe,10,4,6,0.325,22.917,39.867,44.882,79.733,0.7,,,,0.538,,,

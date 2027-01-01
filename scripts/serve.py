@@ -111,7 +111,13 @@ def cmd_export(args) -> None:
 
 def kubectl(*args: str, stdin: str | None = None) -> str:
     result = subprocess.run(
-        ["kubectl", *args], input=stdin, capture_output=True, text=True, check=False
+        ["kubectl", *args],
+        input=stdin,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
     )
     if result.returncode != 0:
         raise SystemExit(result.stderr.strip() or f"kubectl {' '.join(args)} failed")

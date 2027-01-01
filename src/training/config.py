@@ -30,6 +30,7 @@ class TrainingConfig:
     max_steps_per_epoch: int | None = None
     max_samples_per_epoch: int | None = None
     log_every_steps: int = 10
+    eval_every_steps: int | None = None  # extra validation inside an epoch
     seed: int = 42
     num_workers: int = 0
 

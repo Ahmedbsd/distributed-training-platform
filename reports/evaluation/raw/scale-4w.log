@@ -1,0 +1,37 @@
+04:14:41 [launcher] Attempt 0: starting 4 worker(s) on 127.0.0.1:65034
+[W1227 04:14:50.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [crs.rvslabs.io]:65034 (system error: 10049 - L�adresse demand�e n�est pas valide dans son contexte.).
+[W1227 04:14:50.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [crs.rvslabs.io]:65034 (system error: 10049 - L�adresse demand�e n�est pas valide dans son contexte.).
+[W1227 04:14:50.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [crs.rvslabs.io]:65034 (system error: 10049 - L�adresse demand�e n�est pas valide dans son contexte.).
+[W1227 04:14:50.000000000 socket.cpp:764] [c10d] The client socket has failed to connect to [crs.rvslabs.io]:65034 (system error: 10049 - L�adresse demand�e n�est pas valide dans son contexte.).
+04:14:53 [rank 0] MLflow run scale-4w (74624e55117646999c8517fb126228a2) in experiment 'phase9-evaluation'
+04:14:53 [rank 0] ResNet-50: 23.5M params (23.5M trainable), 10 classes, world size 4, 1 threads/worker, 100 steps/epoch x 4 per worker
+04:14:55 [rank 0] Parameter sync check (first step): max divergence across ranks = 0
+04:15:39 [rank 0] epoch 1 step 25/100 loss 1.8246 lr 0.00983 2.2 img/s per worker
+04:16:23 [rank 0] epoch 1 step 50/100 loss 1.9938 lr 0.00933 2.2 img/s per worker
+04:16:24 [rank 0] Saved checkpoint step_00000050.pt
+04:17:19 [rank 0] epoch 1 step 75/100 loss 1.0461 lr 0.00854 2.2 img/s per worker
+04:18:04 [rank 0] epoch 1 step 100/100 loss 1.2885 lr 0.00750 2.2 img/s per worker
+04:18:04 [rank 0] Saved checkpoint step_00000100.pt
+04:18:14 [rank 0] epoch 1 done: train loss 1.6322 acc 0.435 | val loss 1.2037 acc 0.655 | 182.7s, 8.8 img/s
+2026-12-27T04:18:14.550252Z epoch=1 val_accuracy=0.6550 val_loss=1.2037 train_loss=1.6322 cpu_seconds=236.3
+04:18:15 [rank 0] Saved checkpoint step_00000100.pt
+04:19:00 [rank 0] epoch 2 step 25/100 loss 1.9741 lr 0.00629 2.2 img/s per worker
+04:19:46 [rank 0] epoch 2 step 50/100 loss 0.1249 lr 0.00500 2.2 img/s per worker
+04:19:46 [rank 0] Saved checkpoint step_00000150.pt
+04:20:41 [rank 0] epoch 2 step 75/100 loss 0.4461 lr 0.00371 2.2 img/s per worker
+04:21:26 [rank 0] epoch 2 step 100/100 loss 0.6030 lr 0.00250 2.2 img/s per worker
+04:21:27 [rank 0] Saved checkpoint step_00000200.pt
+04:21:37 [rank 0] epoch 2 done: train loss 0.8883 acc 0.714 | val loss 0.7857 acc 0.760 | 182.5s, 8.8 img/s
+2026-12-27T04:21:37.063046Z epoch=2 val_accuracy=0.7600 val_loss=0.7857 train_loss=0.8883 cpu_seconds=460.8
+04:21:37 [rank 0] Saved checkpoint step_00000200.pt
+04:22:23 [rank 0] epoch 3 step 25/100 loss 2.3808 lr 0.00146 2.2 img/s per worker
+04:23:09 [rank 0] epoch 3 step 50/100 loss 0.0992 lr 0.00067 2.2 img/s per worker
+04:23:10 [rank 0] Saved checkpoint step_00000250.pt
+04:24:04 [rank 0] epoch 3 step 75/100 loss 0.2246 lr 0.00017 2.2 img/s per worker
+04:24:49 [rank 0] epoch 3 step 100/100 loss 0.3674 lr 0.00000 2.2 img/s per worker
+04:24:50 [rank 0] Saved checkpoint step_00000300.pt
+04:24:59 [rank 0] epoch 3 done: train loss 0.6302 acc 0.808 | val loss 0.8378 acc 0.760 | 183.2s, 8.7 img/s
+2026-12-27T04:24:59.959451Z epoch=3 val_accuracy=0.7600 val_loss=0.8378 train_loss=0.6302 cpu_seconds=685.6
+04:25:00 [rank 0] Saved checkpoint step_00000300.pt
+04:25:00 [rank 0] Parameter sync check (end of training): max divergence across ranks = 0
+04:25:04 [train] Succeeded after 1 attempt(s); report: C:\Users\PC\Desktop\PROJET MLOP\distributed-training-platform\reports\evaluation\raw\scale-4w.json
